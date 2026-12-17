@@ -1,0 +1,462 @@
+{
+  "dossierlijst_max": 20400,
+  "scan_1": "2026-12-01T06:00:00",
+  "scan_2": "2026-12-08T06:00:00",
+  "scenarios": [
+    {
+      "id": "S01",
+      "dossier": "10101",
+      "titel": "Schoon dossier, twee taxaties",
+      "verwacht": {
+        "versies": [
+          1,
+          2
+        ],
+        "ontbrekend": "",
+        "aandachtspunten": [],
+        "status": {
+          "1": "Definitief",
+          "2": "Definitief"
+        },
+        "datum": {
+          "1": "2023-03-14",
+          "2": "2024-03-19"
+        },
+        "wijziging": {
+          "2": "Herwaardering"
+        },
+        "scan_2": {
+          "versies": [
+            1,
+            2,
+            3
+          ],
+          "status": {
+            "3": "Concept"
+          },
+          "aandachtspunten": []
+        }
+      },
+      "notitie": ""
+    },
+    {
+      "id": "S02",
+      "dossier": "10102",
+      "titel": "Versie 03 ontbreekt op de schijf",
+      "verwacht": {
+        "versies": [
+          1,
+          2,
+          4
+        ],
+        "ontbrekend": "03",
+        "aandachtspunten_bevat": [
+          "Ontbrekende versie(s)"
+        ]
+      },
+      "notitie": ""
+    },
+    {
+      "id": "S03",
+      "dossier": "10103",
+      "titel": "Hogere versie met oudere datum",
+      "verwacht": {
+        "aandachtspunten_bevat": [
+          "Volgorde klopt niet"
+        ],
+        "signalering_bevat": {
+          "3": "Ouder dan v02"
+        }
+      },
+      "notitie": ""
+    },
+    {
+      "id": "S04",
+      "dossier": "10104",
+      "titel": "Versie 02 bevat ook rapporten van het taxatiemoment van versie 03",
+      "verwacht": {
+        "aandachtspunten_bevat": [
+          "Versie mogelijk dubbel gebruikt"
+        ],
+        "verdacht": {
+          "10104-02": "10104-03"
+        },
+        "datum": {
+          "2": "2023-01-17"
+        },
+        "scan_2": {
+          "aandachtspunten": []
+        }
+      },
+      "notitie": "Hoofdperiode v02 heeft 3 bestanden (concept pdf+docx, definitief), afwijkende groep 2 bestanden."
+    },
+    {
+      "id": "S05",
+      "dossier": "10105",
+      "titel": "Afwijkend rapport onder v01 zonder bestaande versie met passende datum",
+      "verwacht": {
+        "aandachtspunten_bevat": [
+          "Versie mogelijk dubbel gebruikt"
+        ],
+        "verdacht": {
+          "10105-01": "Geen bestaande versie"
+        }
+      },
+      "notitie": ""
+    },
+    {
+      "id": "S06",
+      "dossier": "10106",
+      "titel": "Tweede versie voor andere opdrachtgever",
+      "verwacht": {
+        "wijziging": {
+          "2": "Andere opdrachtgever (Belegger Zeta B.V)"
+        },
+        "aandachtspunten": []
+      },
+      "notitie": ""
+    },
+    {
+      "id": "S07",
+      "dossier": "10107",
+      "titel": "Correctie twee dagen na eerste uitgifte",
+      "verwacht": {
+        "wijziging": {
+          "2": "Heruitgifte / correctie binnen zelfde periode"
+        },
+        "signalering_bevat": {
+          "2": "Zelfde datum als v01"
+        }
+      },
+      "notitie": ""
+    },
+    {
+      "id": "S08",
+      "dossier": "10108",
+      "titel": "Alleen versie 03 aanwezig",
+      "verwacht": {
+        "versies": [
+          3
+        ],
+        "ontbrekend": "01, 02",
+        "wijziging": {
+          "3": "Eerste gevonden versie (v01-v02 niet gevonden)"
+        }
+      },
+      "notitie": ""
+    },
+    {
+      "id": "S09",
+      "dossier": "10109",
+      "titel": "Alleen Excel-berekeningen, geen rapport",
+      "verwacht": {
+        "status": {
+          "1": "Alleen berekening"
+        },
+        "datum": {
+          "1": "2025-07-10"
+        },
+        "datum_bron": {
+          "1": "Oudste wijzigingsdatum bestand (geen datum in naam)"
+        }
+      },
+      "notitie": ""
+    },
+    {
+      "id": "S10",
+      "dossier": "10110",
+      "titel": "Pdf zonder status- of datumwoord",
+      "verwacht": {
+        "status": {
+          "1": "Rapport (status onbekend)"
+        },
+        "datum": {
+          "1": "2024-10-02"
+        },
+        "scan_2": {
+          "datum": {
+            "1": "2024-10-03"
+          }
+        }
+      },
+      "notitie": "In scan 2 wordt de pdf opnieuw opgeslagen; de oudste wijzigingsdatum wordt dan die van het handtekeningenblad."
+    },
+    {
+      "id": "S11",
+      "dossier": "10111",
+      "titel": "Waarderingsdatum 30-06-2024 heeft geen versiebestand",
+      "verwacht": {
+        "aandachtspunten_bevat": [
+          "Taxatie zonder bestand"
+        ],
+        "scan_2": {
+          "aandachtspunten": []
+        }
+      },
+      "notitie": "In scan 2 is de waarderingsdatum in de Dossierlijst gecorrigeerd naar 28-02-2022."
+    },
+    {
+      "id": "S12",
+      "dossier": "10112",
+      "titel": "Staat in Dossierlijst, geen bestanden op schijf",
+      "verwacht": {
+        "dossierlijst_zonder_bestand": 2,
+        "versies": []
+      },
+      "notitie": ""
+    },
+    {
+      "id": "S13",
+      "dossier": "10113",
+      "titel": "Dossiernummer ontbreekt in de Dossierlijst",
+      "verwacht": {
+        "aandachtspunten_bevat": [
+          "Niet in Dossierlijst"
+        ],
+        "omschrijving_bron": "bestandsnaam",
+        "scan_2": {
+          "aandachtspunten": []
+        }
+      },
+      "notitie": "In scan 2 is het dossier aan de Dossierlijst toegevoegd."
+    },
+    {
+      "id": "S27",
+      "dossier": "20451",
+      "titel": "Nieuw dossier in scan 2 (concept, na laatste Dossierlijstnummer)",
+      "verwacht": {
+        "scan_2": {
+          "versies": [
+            1
+          ],
+          "status": {
+            "1": "Concept"
+          },
+          "aandachtspunten": []
+        }
+      },
+      "notitie": ""
+    },
+    {
+      "id": "S14",
+      "dossier": "20450",
+      "titel": "Nummer hoger dan de Dossierlijst, geen aandachtspunt",
+      "verwacht": {
+        "aandachtspunten": []
+      },
+      "notitie": ""
+    },
+    {
+      "id": "S15",
+      "dossier": "10115",
+      "titel": "JOOST H noemt v02 bij waarderingsdatum die bij v01 hoort",
+      "verwacht": {
+        "aandachtspunten_bevat": [
+          "Versienummer Dossierlijst wijkt af"
+        ]
+      },
+      "notitie": ""
+    },
+    {
+      "id": "S16",
+      "dossier": "10116",
+      "titel": "JOOST H noemt v05, die niet op schijf staat",
+      "verwacht": {
+        "aandachtspunten_bevat": [
+          "Versienummer Dossierlijst niet op schijf"
+        ]
+      },
+      "notitie": ""
+    },
+    {
+      "id": "S17",
+      "dossier": "10117",
+      "titel": "Uitgesloten patronen (BIV, VES, -nnnnn-, -501, positie > 14, spatie, 00000, jpg)",
+      "verwacht": {
+        "versies": [
+          1
+        ],
+        "aandachtspunten": []
+      },
+      "notitie": ""
+    },
+    {
+      "id": "S18",
+      "dossier": "10118",
+      "titel": "Datumvarianten in bestandsnamen",
+      "verwacht": {
+        "datum": {
+          "1": "2022-04-01",
+          "2": "2022-06-15",
+          "3": "2022-09-01",
+          "4": "2022-11-02",
+          "5": "2022-12-05"
+        }
+      },
+      "notitie": "v01 jjjj_mm_dd; v02 jjmmdd aan begin; v03 datum > 400 dagen na wijziging (genegeerd); v04 ongeldige datum (genegeerd); v05 datum voor 2005 (genegeerd)."
+    },
+    {
+      "id": "S19",
+      "dossier": "10119",
+      "titel": "PREVIEW valt onder Rapport/overig; reviewer-initialen in naam",
+      "verwacht": {
+        "status": {
+          "1": "Concept"
+        }
+      },
+      "notitie": ""
+    },
+    {
+      "id": "S20",
+      "dossier": "-",
+      "titel": "Niet-numerieke dossiernummers worden overgeslagen; tekst \"01023\" wordt 01023; #N/A-datum telt niet",
+      "verwacht": {
+        "overgeslagen": [
+          "10120-02",
+          "10121a",
+          "n.v.t.",
+          "285.590964852404"
+        ]
+      },
+      "notitie": ""
+    },
+    {
+      "id": "S21",
+      "dossier": "10123",
+      "titel": "Bestanden op T:\\Dossiers en T:\\Archief, kopie onder XXX Oud",
+      "verwacht": {
+        "versies": [
+          1,
+          2
+        ],
+        "aandachtspunten": []
+      },
+      "notitie": ""
+    },
+    {
+      "id": "S22",
+      "dossier": "10124",
+      "titel": "Pad langer dan 255 tekens met #, % en &",
+      "verwacht": {
+        "versies": [
+          1
+        ],
+        "pad_langer_dan_255": true
+      },
+      "notitie": ""
+    },
+    {
+      "id": "S23",
+      "dossier": "10125",
+      "titel": "Opdrachtgever is een (verzonnen) particulier",
+      "verwacht": {
+        "versies": [
+          1
+        ]
+      },
+      "notitie": ""
+    },
+    {
+      "id": "S24",
+      "dossier": "10126",
+      "titel": "Opdrachtgever onder tussenmappen",
+      "verwacht": {
+        "opdrachtgever": {
+          "1": "Belegger Zeta B.V"
+        }
+      },
+      "notitie": ""
+    },
+    {
+      "id": "S25",
+      "dossier": "10127",
+      "titel": "Extensies in hoofdletters worden meegenomen",
+      "verwacht": {
+        "status": {
+          "1": "Definitief"
+        }
+      },
+      "notitie": ""
+    },
+    {
+      "id": "S26",
+      "dossier": "10128",
+      "titel": "Scan 1: v02 concept. Scan 2: definitief toegevoegd",
+      "verwacht": {
+        "status": {
+          "2": "Concept"
+        },
+        "scan_2": {
+          "status": {
+            "2": "Definitief"
+          },
+          "datum": {
+            "2": "2026-12-03"
+          }
+        }
+      },
+      "notitie": ""
+    }
+  ],
+  "bestandswijzigingen_scan_2": [
+    {
+      "soort": "nieuw",
+      "schijf": "dossiers",
+      "relatief_pad": "2026\\Bank Alfa N.V\\10101 Fictieweg 12 Amsterdam\\05. Berekening\\10101-03.xlsm"
+    },
+    {
+      "soort": "nieuw",
+      "schijf": "dossiers",
+      "relatief_pad": "2026\\Bank Alfa N.V\\10101 Fictieweg 12 Amsterdam\\06. Rapport\\10101-03 Amsterdam, Fictieweg 12 CONCEPT d.d. 02-12-2026.pdf"
+    },
+    {
+      "soort": "nieuw",
+      "schijf": "dossiers",
+      "relatief_pad": "2026\\Bank Alfa N.V\\10101 Fictieweg 12 Amsterdam\\06. Rapport\\10101-03 Amsterdam, Fictieweg 12 CONCEPT d.d. 02-12-2026.docx"
+    },
+    {
+      "soort": "nieuw",
+      "schijf": "dossiers",
+      "relatief_pad": "2026\\Hypotheekbank Beta AG\\10128 Fictieweg 77 Eindhoven\\06. Rapport\\10128-02 Fictieweg 77 in Eindhoven DEFINITIEF dd 03-12-2026.pdf"
+    },
+    {
+      "soort": "gewijzigd",
+      "schijf": "dossiers",
+      "relatief_pad": "2024\\Fonds Gamma B.V\\10110 Steekproefhof 2 Breda\\06. Rapport\\10110-01 Steekproefhof 2 Breda.pdf"
+    },
+    {
+      "soort": "verwijderd",
+      "schijf": "dossiers",
+      "relatief_pad": "2023\\Vastgoed Delta B.V\\10104 Voorbeeldkade 88 Den Haag\\06. Rapport\\10104-02 Voorbeeldkade 88 te Den Haag DEFINITIEF dd 17-01-2024.pdf"
+    },
+    {
+      "soort": "verwijderd",
+      "schijf": "dossiers",
+      "relatief_pad": "2023\\Vastgoed Delta B.V\\10104 Voorbeeldkade 88 Den Haag\\06. Rapport\\10104-02 Voorbeeldkade 88 te Den Haag CONCEPT d.d. 10-01-2024.pdf"
+    },
+    {
+      "soort": "nieuw",
+      "schijf": "dossiers",
+      "relatief_pad": "2026\\Fonds Gamma B.V\\20451 Oefengracht 5 Utrecht\\05. Berekening\\20451-01.xlsm"
+    },
+    {
+      "soort": "nieuw",
+      "schijf": "dossiers",
+      "relatief_pad": "2026\\Fonds Gamma B.V\\20451 Oefengracht 5 Utrecht\\06. Rapport\\20451-01 Oefengracht 5 te Utrecht CONCEPT d.d. 30-11-2026.pdf"
+    },
+    {
+      "soort": "nieuw",
+      "schijf": "dossiers",
+      "relatief_pad": "2026\\Fonds Gamma B.V\\20451 Oefengracht 5 Utrecht\\06. Rapport\\20451-01 Oefengracht 5 te Utrecht CONCEPT d.d. 30-11-2026.docx"
+    },
+    {
+      "soort": "gewijzigd",
+      "schijf": "dossiers",
+      "relatief_pad": "2022\\Bank Alfa N.V\\10106 Oefengracht 150 Amsterdam\\05. Berekening\\10106-01.xlsm"
+    }
+  ],
+  "dossierlijst_wijzigingen_scan_2": [
+    "dossierlijst: nieuwe regel 10113 (Fictieweg 300 te Groningen, wd 31-03-2025)",
+    "dossierlijst: regel 10111 waarderingsdatum 30-06-2024 gewijzigd naar 28-02-2022"
+  ]
+}

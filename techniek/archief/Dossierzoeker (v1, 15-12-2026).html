@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="nl" xmlns:mso="urn:schemas-microsoft-com:office:office" xmlns:msdt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dossierzoeker taxaties</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--fg:#1d2330;--mut:#5d6677;--line:#dde1e8;--acc:#1F3864;--acc2:#2f5597;--warn:#b45309;--warnbg:#fff4e5;--ok:#166534;--okbg:#e8f5ec;--con:#92400e;--conbg:#fef3c7;--chip:#eef1f6}
+@media (prefers-color-scheme:dark){:root{--bg:#12151b;--card:#1b2029;--fg:#e6e9ef;--mut:#9aa3b2;--line:#2c3340;--acc:#8fb0ea;--acc2:#a9c2f0;--warn:#f0b35a;--warnbg:#3a2a12;--ok:#7ad69a;--okbg:#16301f;--con:#f3c56b;--conbg:#3a3014;--chip:#252c38}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;font-size:14px;background:var(--bg);color:var(--fg)}
+header{background:#1F3864;color:#fff;padding:14px 20px}
+header h1{margin:0;font-size:19px;font-weight:600}
+header p{margin:4px 0 0;font-size:12.5px;opacity:.85}
+main{max-width:1250px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+#drop{border:2px dashed var(--line);border-radius:8px;padding:22px;text-align:center;color:var(--mut)}
+#drop.over{border-color:var(--acc2);background:var(--chip)}
+button,.btn{font:inherit;border:1px solid var(--line);background:var(--chip);color:var(--fg);border-radius:6px;padding:6px 11px;cursor:pointer}
+button.primary{background:#1F3864;color:#fff;border-color:#1F3864}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#q{flex:1 1 320px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);min-width:0}
+select{font:inherit;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg)}
+.mut{color:var(--mut)}.small{font-size:12.5px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.stat{background:var(--chip);border-radius:6px;padding:8px 10px}
+.stat .v{font-size:18px;font-weight:600}.stat .l{font-size:12px;color:var(--mut)}
+.res{cursor:pointer}
+.res:hover{border-color:var(--acc2)}
+.rh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dn{font-weight:600;color:var(--acc)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip{background:var(--chip);border-radius:12px;padding:2px 9px;font-size:12px}
+.chip.w{background:var(--warnbg);color:var(--warn)}
+.chip.d{background:var(--okbg);color:var(--ok)}
+.chip.c{background:var(--conbg);color:var(--con)}
+.tl{display:flex;gap:3px;flex-wrap:wrap;margin-top:8px}
+.yr{font-size:11px;padding:2px 5px;border-radius:4px;background:var(--chip);color:var(--mut)}
+.yr.on{background:#2f5597;color:#fff}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--chip);font-weight:600;position:sticky;top:0}
+.tw{overflow-x:auto;max-width:100%}
+.path{font-family:Consolas,monospace;font-size:11.5px;color:var(--mut);word-break:break-all}
+a{color:var(--acc2)}
+.back{margin-bottom:10px}
+h2{font-size:17px;margin:0 0 4px}
+h3{font-size:14.5px;margin:16px 0 6px}
+.err{color:#b91c1c}
+.hide{display:none}
+.note{font-size:12px;color:var(--mut);margin-top:6px}
+.prog{height:6px;background:var(--chip);border-radius:3px;overflow:hidden;margin-top:10px}
+.prog>div{height:100%;width:0;background:#2f5597;transition:width .2s}
+</style>
+
+<!--[if gte mso 9]><xml>
+<mso:CustomDocumentProperties>
+<mso:_ApprovalStatus msdt:dt="string">0</mso:_ApprovalStatus>
+<mso:_ApprovalAssignedTo msdt:dt="string"></mso:_ApprovalAssignedTo>
+<mso:_ApprovalRespondedBy msdt:dt="string"></mso:_ApprovalRespondedBy>
+<mso:_ApprovalSentBy msdt:dt="string"></mso:_ApprovalSentBy>
+</mso:CustomDocumentProperties>
+</xml><![endif]-->
+</head>
+<body>
+<header>
+<h1>Dossierzoeker taxaties</h1>
+<p>Zoek op adres, plaats of dossiernummer en zie wanneer en hoe vaak een object is getaxeerd. Bron: Inventarisatie dossierversies met bronnen.xlsx</p>
+</header>
+<main id="app">
+<section class="card" id="loadCard">
+  <div id="spBox" style="margin-bottom:12px">
+    <form id="spForm" class="row" autocomplete="off">
+      <label for="spUrl" class="small" style="flex:0 0 auto">Excel op SharePoint</label>
+      <input id="spUrl" type="url" placeholder="https://savillsglobal.sharepoint.com/sites/.../Inventarisatie dossierversies met bronnen.xlsx" style="flex:1 1 320px;min-width:0;font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg)">
+      <button type="submit" class="primary">Laden</button>
+    </form>
+    <div class="row" style="margin-top:8px">
+      <button type="button" id="useCache" class="hide">Laatst ingelezen gegevens gebruiken</button>
+      <span id="cacheInfo" class="small mut"></span>
+    </div>
+    <p id="spMsg" class="small" aria-live="polite"></p>
+  </div>
+  <div id="drop">
+    <p style="margin:0 0 10px">Sleep hier de Excel <span class="mut">Inventarisatie dossierversies met bronnen.xlsx</span> naartoe, of</p>
+    <label class="btn" for="file">Kies bestand</label>
+    <input type="file" id="file" accept=".xlsx" class="hide">
+    <p class="note">Het bestand wordt alleen in deze browser gelezen en nergens naartoe verstuurd. Inlezen duurt enkele seconden; daarna worden de gegevens in deze browser bewaard voor de volgende keer.</p>
+    <div class="prog hide" id="prog"><div></div></div>
+    <p id="loadMsg" class="small" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="searchCard" class="card hide">
+  <form id="sf" class="row" autocomplete="off">
+    <label for="q" class="hide">Zoekterm</label>
+    <input id="q" type="search" placeholder="Bijv. Naritaweg 52, Stadhouderskade Amsterdam of 08320">
+    <label for="sort" class="small mut">Sorteer</label>
+    <select id="sort">
+      <option value="last">Laatste datum (nieuw eerst)</option>
+      <option value="count">Aantal taxatiemomenten</option>
+      <option value="dos">Dossiernummer</option>
+    </select>
+  </form>
+  <div id="summary" class="stats" aria-live="polite"></div>
+  <p class="note" id="dsInfo"></p>
+  <div class="row small"><button type="button" id="reload">Gegevens opnieuw laden</button><button type="button" id="other">Ander bestand kiezen</button></div>
+</section>
+
+<section id="results"></section>
+<section id="detail" class="hide"></section>
+</main>
+
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const S={dos:new Map(),list:[]};
+/* ===== CONFIG =====
+   Vul hier het directe pad van de Excel op SharePoint in (zie OVERDRACHT.md, paragraaf SharePoint).
+   Kan ook per link worden meegegeven: Dossierzoeker.html?bron=<url>  */
+const CONFIG={excelUrl:'',sheets:['Dossiers','Versies','Dossierlijst zonder bestand','Aandachtspunten'],cacheVersie:1};
+/* ================== */
+const USED={'Dossiers':['Dossiernummer','Omschrijving','Bron omschrijving','Opdrachtgever (laatste)','Opdrachtgevers Dossierlijst','Ontbrekende versies','Regels Dossierlijst','Bron Dossierlijst','Map laatste versie'],
+ 'Versies':['Dossiernummer','Versie','LinkTitle','Datum','Wijziging','Status','Opdrachtgever (map)','Opdrachtgever Dossierlijst','Rapportdata hoofdperiode','Signalering','Bron datum - soort','Bron datum - bestand','Bron datum - ID','Gekoppelde regel(s) Dossierlijst','Map bronbestand','Volledig pad bron datum','Omschrijving','Toelichting wijziging'],
+ 'Dossierlijst zonder bestand':['Dossiernummer','Omschrijving','Opdrachtgever','Waarderingsdatum','Reden','Bron Dossierlijst'],
+ 'Aandachtspunten':['Dossiernummer','Type','Toelichting','Bron 1 - bestand','Bron 1 - ID','Bron 2 - bestand','Bron 2 - ID','Bron Dossierlijst']};
+
+/* ---------- ZIP + XLSX ---------- */
+async function unzip(buf){
+  const dv=new DataView(buf),u8=new Uint8Array(buf);
+  let e=buf.byteLength-22;
+  while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;
+  if(e<0)throw new Error('Geen geldig xlsx-bestand');
+  const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);
+  const files={};const td=new TextDecoder();
+  for(let i=0;i<n;i++){
+    if(dv.getUint32(p,true)!==0x02014b50)throw new Error('Zip-index beschadigd');
+    const method=dv.getUint16(p+10,true),csize=dv.getUint32(p+20,true),
+      nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),off=dv.getUint32(p+42,true);
+    const name=td.decode(u8.subarray(p+46,p+46+nl));
+    files[name]={method,csize,off};p+=46+nl+xl+cl;
+  }
+  return {names:Object.keys(files),async text(name){
+    const f=files[name];if(!f)return null;
+    const lnl=dv.getUint16(f.off+26,true),lxl=dv.getUint16(f.off+28,true);
+    const start=f.off+30+lnl+lxl;const data=u8.subarray(start,start+f.csize);
+    if(f.method===0)return td.decode(data);
+    const ds=new DecompressionStream('deflate-raw');
+    const out=await new Response(new Blob([data]).stream().pipeThrough(ds)).arrayBuffer();
+    return td.decode(out);
+  }};
+}
+const ENT={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'"};
+function dec(s){return s.indexOf('&')<0?s:s.replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi,(m,c)=>c[0]==='#'?String.fromCodePoint(c[1]==='x'||c[1]==='X'?parseInt(c.slice(2),16):parseInt(c.slice(1),10)):(ENT[c]??m));}
+function attr(tag,name){const m=tag.match(new RegExp('(?:^|\\s)'+name+'="([^"]*)"'));return m?dec(m[1]):null;}
+function colIdx(ref){let n=0;for(const ch of ref){const c=ch.charCodeAt(0);if(c<65||c>90)break;n=n*26+c-64;}return n-1;}
+async function readBook(buf,wanted,onp){
+  const z=await unzip(buf);
+  const wb=await z.text('xl/workbook.xml'),rels=await z.text('xl/_rels/workbook.xml.rels');
+  const rmap={};for(const m of rels.matchAll(/<(?:\w+:)?Relationship\b[^>]*>/g)){rmap[attr(m[0],'Id')]=attr(m[0],'Target');}
+  const sheets={};for(const m of wb.matchAll(/<(?:\w+:)?sheet\b[^>]*>/g)){const t=m[0];let tg=rmap[attr(t,'r:id')]||'';tg=tg.replace(/^\/?xl\//,'').replace(/^\//,'');sheets[attr(t,'name')]='xl/'+tg;}
+  onp(10,'Gedeelde teksten lezen');
+  const sst=[];const sx=await z.text('xl/sharedStrings.xml');
+  if(sx){for(const m of sx.matchAll(/<si>([\s\S]*?)<\/si>/g)){let s='';for(const t of m[1].matchAll(/<t(?:\s[^>]*)?>([\s\S]*?)<\/t>/g))s+=t[1];sst.push(dec(s));}}
+  const out={};let k=0;
+  for(const w of wanted){
+    k++;onp(10+k*20,'Tabblad '+w+' lezen');
+    const path=sheets[w];if(!path){out[w]=null;continue;}
+    const x=await z.text(path);if(x==null){out[w]=null;continue;}
+    const rows=[];
+    for(const rm of x.matchAll(/<row\b[^>]*?(?:\/>|>([\s\S]*?)<\/row>)/g)){
+      const r=[];let seq=0;
+      if(rm[1])for(const cm of rm[1].matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)){
+        const a=cm[1],ref=attr(a,'r'),t=attr(a,'t');const ci=ref?colIdx(ref):seq;seq=ci+1;
+        const body=cm[2]||'';let v=null;
+        if(t==='inlineStr'){let s='';for(const tt of body.matchAll(/<t(?:\s[^>]*)?>([\s\S]*?)<\/t>/g))s+=tt[1];v=dec(s);}
+        else{const vm=body.match(/<v>([\s\S]*?)<\/v>/);if(vm){const raw=vm[1];if(t==='s')v=sst[+raw];else if(t==='str'||t==='e')v=dec(raw);else if(t==='b')v=raw==='1';else v=+raw;}}
+        r[ci]=v;
+      }
+      rows.push(r);
+    }
+    const hdr=(rows.shift()||[]).map(h=>h==null?'':String(h).trim());
+    out[w]=rows.map(r=>{const o={};hdr.forEach((h,i)=>{if(h)o[h]=r[i]==null?'':r[i];});return o;});
+  }
+  return out;
+}
+
+/* ---------- helpers ---------- */
+function xdate(v){if(v===''||v==null)return null;if(typeof v==='number'){if(v<1000)return null;return new Date(Math.round((v-25569)*864e5));}
+  const m=String(v).match(/^(\d{1,2})-(\d{1,2})-(\d{4})/);if(m)return new Date(Date.UTC(+m[3],+m[2]-1,+m[1]));
+  const d=new Date(v);return isNaN(d)?null:d;}
+const fd=d=>d?String(d.getUTCDate()).padStart(2,'0')+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+d.getUTCFullYear():'';
+const pad5=v=>{const s=String(v??'').trim().replace(/\.0$/,'');return /^\d+$/.test(s)?s.padStart(5,'0'):s;};
+function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['’`]/g,'').replace(/[^a-z0-9]+/g,' ').trim();}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fileUrl(p){return 'file:///'+String(p).replace(/\\/g,'/').split('/').map(encodeURIComponent).join('/').replace(/%3A/,':');}
+function clean(s){return String(s||'').replace(/\.(pdf|docx?|xlsx?|xlsm)$/i,'').replace(/\b\d{1,2}[-._]\d{1,2}[-._](?:19|20)\d{2}\b/g,' ').replace(/\b(?:19|20)\d{2}[-._]\d{1,2}[-._]\d{1,2}\b/g,' ').replace(/\b\d{4,5}\s?[-_]\s?\d{1,2}\b/g,' ').replace(/\b(?:d\.?d\.?|dd)\b/gi,' ');}
+function clientKey(c){return norm(c).split(' ')[0]||'';}
+
+/* ---------- model ---------- */
+function build(d){
+  const get=k=>{let o=S.dos.get(k);if(!o){o={dos:k,oms:'',omsBron:'',vers:[],dz:[],iss:[],info:null,text:''};S.dos.set(k,o);}return o;};
+  for(const r of d['Dossiers']||[]){const k=pad5(r['Dossiernummer']);if(!k)continue;const o=get(k);o.info=r;o.oms=r['Omschrijving']||o.oms;o.omsBron=r['Bron omschrijving']||'';}
+  for(const r of d['Versies']||[]){const k=pad5(r['Dossiernummer']);if(!k)continue;const o=get(k);
+    o.vers.push({ver:+r['Versie']||0,lt:r['LinkTitle'],datum:xdate(r['Datum']),wz:r['Wijziging'],st:r['Status'],cl:r['Opdrachtgever (map)'],cldl:r['Opdrachtgever Dossierlijst'],
+      rd:r['Rapportdata hoofdperiode'],sig:r['Signalering'],dsoort:r['Bron datum - soort'],dfile:r['Bron datum - bestand'],did:r['Bron datum - ID'],
+      kop:r['Gekoppelde regel(s) Dossierlijst'],map:r['Map bronbestand'],pad:r['Volledig pad bron datum'],oms:r['Omschrijving'],tw:r['Toelichting wijziging']});
+    if(!o.oms)o.oms=r['Omschrijving']||'';}
+  for(const r of d['Dossierlijst zonder bestand']||[]){const k=pad5(r['Dossiernummer']);if(!k)continue;const o=get(k);
+    o.dz.push({oms:r['Omschrijving'],cl:r['Opdrachtgever'],datum:xdate(r['Waarderingsdatum']),reden:r['Reden'],bron:r['Bron Dossierlijst']});if(!o.oms)o.oms=r['Omschrijving']||'';}
+  for(const r of d['Aandachtspunten']||[]){const k=pad5(r['Dossiernummer']);if(!k)continue;const o=get(k);
+    o.iss.push({type:r['Type'],tl:r['Toelichting'],b1:r['Bron 1 - bestand'],b1id:r['Bron 1 - ID'],b2:r['Bron 2 - bestand'],b2id:r['Bron 2 - ID'],dl:r['Bron Dossierlijst']});}
+  for(const o of S.dos.values()){
+    o.vers.sort((a,b)=>a.ver-b.ver);
+    const ev=[];
+    for(const v of o.vers)if(v.datum)ev.push({d:v.datum,c:clientKey(v.cl),src:'v'});
+    for(const z of o.dz)if(z.datum)ev.push({d:z.datum,c:clientKey(z.cl),src:'dl'});
+    ev.sort((a,b)=>a.d-b.d);
+    const mom=[];
+    for(const e of ev){const last=mom[mom.length-1];
+      if(last&&(e.d-last.end)/864e5<=60&&(!e.c||!last.c.size||last.c.has(e.c)||e.src!==last.src)){last.end=e.d;if(e.c)last.c.add(e.c);last.n++;}
+      else mom.push({start:e.d,end:e.d,c:new Set(e.c?[e.c]:[]),n:1});}
+    o.moments=mom;
+    const ds=ev.map(e=>e.d);o.first=ds.length?ds[0]:null;o.last=ds.length?ds[ds.length-1]:null;
+    o.years=new Set(mom.map(m=>m.start.getUTCFullYear()));
+    const parts=[o.dos,o.oms,o.info?o.info['Opdrachtgever (laatste)']:'',o.info?o.info['Opdrachtgevers Dossierlijst']:''];
+    for(const v of o.vers){parts.push(clean(v.dfile),v.cl,v.cldl);if(v.oms&&v.oms!==o.oms)parts.push(v.oms);}
+    for(const z of o.dz)parts.push(z.oms,z.cl);
+    o.text=' '+norm(parts.join(' '))+' ';o.otext=' '+norm(o.oms+' '+o.dz.map(z=>z.oms).join(' '))+' ';
+    S.list.push(o);
+  }
+}
+
+/* ---------- search ---------- */
+function search(q){
+  q=q.trim();if(!q)return [];
+  const dm=q.match(/^(\d{3,5})(?:\s*[-_]\s*(\d{1,2}))?$/);
+  if(dm){const o=S.dos.get(dm[1].padStart(5,'0'));return o?[o]:[];}
+  const toks=norm(q).split(' ').filter(Boolean);
+  const res=[];
+  for(const o of S.list){let ok=true;
+    for(const t of toks){if(/^\d/.test(t)){if(o.text.indexOf(' '+t+' ')<0){ok=false;break;}}else if(o.text.indexOf(' '+t)<0){ok=false;break;}}
+    if(ok){o._sc=toks.every(t=>/^\d/.test(t)?o.otext.indexOf(' '+t+' ')>=0:o.otext.indexOf(' '+t)>=0)?1:0;res.push(o);}}
+  return res;
+}
+function sortRes(r){const s=$('sort').value;const sc=(a,b)=>(b._sc||0)-(a._sc||0);
+  if(s==='last')r.sort((a,b)=>sc(a,b)||(b.last||0)-(a.last||0));
+  else if(s==='count')r.sort((a,b)=>sc(a,b)||b.moments.length-a.moments.length||(b.last||0)-(a.last||0));
+  else r.sort((a,b)=>sc(a,b)||a.dos.localeCompare(b.dos));return r;}
+
+function statusChip(st){if(!st)return '';const c=/^Defin/.test(st)?'d':/^Concept/.test(st)?'c':'';return `<span class="chip ${c}">${esc(st)}</span>`;}
+function timeline(o){if(!o.years.size)return '';const ys=[...o.years].sort();const a=ys[0],b=ys[ys.length-1];let h='';
+  for(let y=a;y<=b;y++)h+=`<span class="yr${o.years.has(y)?' on':''}" title="${o.years.has(y)?'Getaxeerd in '+y:''}">${String(y).slice(2)}</span>`;return `<div class="tl" aria-label="Jaren met taxatie">${h}</div>`;}
+
+function renderResults(){
+  const q=$('q').value;const R=sortRes(search(q));
+  $('detail').classList.add('hide');$('results').classList.remove('hide');
+  const sum=$('summary');
+  if(!q.trim()){sum.innerHTML='';$('results').innerHTML='';return;}
+  const nv=R.reduce((s,o)=>s+o.vers.length,0),nm=R.reduce((s,o)=>s+o.moments.length,0);
+  const all=R.flatMap(o=>[o.first,o.last]).filter(Boolean).sort((a,b)=>a-b);
+  sum.innerHTML=[['Dossiers',R.length],['Taxatiemomenten',nm],['Versies op schijf',nv],['Eerste',all.length?fd(all[0]):'-'],['Laatste',all.length?fd(all[all.length-1]):'-']]
+    .map(([l,v])=>`<div class="stat"><div class="v">${esc(v)}</div><div class="l">${l}</div></div>`).join('');
+  if(!R.length){$('results').innerHTML='<div class="card mut">Geen dossiers gevonden. Probeer minder woorden, alleen de straatnaam of het dossiernummer.</div>';return;}
+  const nExact=R.filter(o=>o._sc).length;
+  const max=200;
+  $('results').innerHTML=(nExact&&nExact<R.length?`<p class="note">${nExact} dossier(s) met de zoekterm in het adres staan bovenaan; de overige ${R.length-nExact} hebben een treffer in bestandsnaam of opdrachtgever.</p>`:'')+(R.length>max?`<p class="note">Eerste ${max} van ${R.length} resultaten getoond. Maak de zoekterm specifieker.</p>`:'')+
+    R.slice(0,max).map(o=>{const lv=o.vers[o.vers.length-1];const ni=o.iss.length;
+    return `<div class="card res" tabindex="0" role="button" data-d="${esc(o.dos)}">
+    <div class="rh"><div><span class="dn">${esc(o.dos)}</span> &nbsp;${esc(o.oms||'(geen omschrijving)')}</div>
+    <div class="small mut">${o.first?fd(o.first)+' t/m '+fd(o.last):'geen datum'}</div></div>
+    <div class="chips"><span class="chip">${o.moments.length} taxatiemoment${o.moments.length===1?'':'en'}</span>
+    <span class="chip">${o.vers.length} versie${o.vers.length===1?'':'s'} op schijf</span>
+    ${o.dz.length?`<span class="chip">${o.dz.length}x alleen in Dossierlijst</span>`:''}
+    ${lv?statusChip('v'+String(lv.ver).padStart(2,'0')+' '+lv.st):''}
+    ${lv&&lv.cl?`<span class="chip">${esc(lv.cl)}</span>`:''}
+    ${ni?`<span class="chip w">${ni} aandachtspunt${ni===1?'':'en'}</span>`:''}</div>${timeline(o)}</div>`;}).join('');
+}
+
+function copy(t,btn){const done=()=>{const o=btn.textContent;btn.textContent='Gekopieerd';setTimeout(()=>btn.textContent=o,1200);};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,()=>fb());}else fb();
+  function fb(){const ta=document.createElement('textarea');ta.value=t;ta.style.position='absolute';ta.style.left='-9999px';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}ta.remove();}}
+
+function fileCell(name,pad,id){if(!name&&!pad)return '<span class="mut">-</span>';
+  return `<a href="${esc(fileUrl(pad||''))}" target="_blank" rel="noopener">${esc(name||pad)}</a>${id?` <span class="mut small">(${esc(id)})</span>`:''}
+  ${pad?`<div class="path">${esc(pad)} <button type="button" class="cp small" data-p="${esc(pad)}">Kopieer pad</button></div>`:''}`;}
+
+function renderDetail(k){
+  const o=S.dos.get(k);if(!o)return;const i=o.info||{};
+  $('results').classList.add('hide');const D=$('detail');D.classList.remove('hide');
+  const momRows=o.moments.map((m,ix)=>`<tr><td>${ix+1}</td><td>${fd(m.start)}${+m.end!==+m.start?' - '+fd(m.end):''}</td><td>${m.n}</td></tr>`).join('');
+  const vRows=o.vers.map(v=>`<tr><td>${esc(v.lt)}</td><td>${fd(v.datum)}</td><td>${statusChip(v.st)}</td><td>${esc(v.wz)}${v.tw?`<div class="small mut">${esc(v.tw)}</div>`:''}</td>
+    <td>${esc(v.cl)}${v.cldl&&v.cldl!==v.cl?`<div class="small mut">Dossierlijst: ${esc(v.cldl)}</div>`:''}</td>
+    <td>${fileCell(v.dfile,v.pad,v.did)}<div class="small mut">${esc(v.dsoort)}</div></td>
+    <td class="small">${esc(v.kop)||'<span class="mut">-</span>'}</td><td class="small">${esc(v.sig)}</td></tr>`).join('');
+  const dzRows=o.dz.map(z=>`<tr><td>${fd(z.datum)}</td><td>${esc(z.cl)}</td><td>${esc(z.oms)}</td><td>${esc(z.reden)}</td><td class="small">${esc(z.bron)}</td></tr>`).join('');
+  const iRows=o.iss.map(x=>`<tr><td>${esc(x.type)}</td><td>${esc(x.tl)}</td><td class="small">${x.b1?esc(x.b1)+' ('+esc(x.b1id)+')':''}${x.b2?'<br>'+esc(x.b2)+' ('+esc(x.b2id)+')':''}${x.dl?'<br>'+esc(x.dl):''}</td></tr>`).join('');
+  D.innerHTML=`<button type="button" class="back" id="back">Terug naar resultaten</button>
+  <div class="card"><h2><span class="dn">${esc(o.dos)}</span> ${esc(o.oms)}</h2>
+  <p class="small mut">Bron omschrijving: ${esc(o.omsBron||'-')}</p>
+  <div class="stats">
+   <div class="stat"><div class="v">${o.moments.length}</div><div class="l">Taxatiemomenten (afgeleid)</div></div>
+   <div class="stat"><div class="v">${o.vers.length}</div><div class="l">Versies op schijf</div></div>
+   <div class="stat"><div class="v">${esc(i['Regels Dossierlijst']??'-')}</div><div class="l">Regels in Dossierlijst</div></div>
+   <div class="stat"><div class="v">${fd(o.first)||'-'}</div><div class="l">Eerste datum</div></div>
+   <div class="stat"><div class="v">${fd(o.last)||'-'}</div><div class="l">Laatste datum</div></div>
+  </div>
+  ${i['Ontbrekende versies']?`<p class="small" style="color:var(--warn)">Ontbrekende versienummers: ${esc(i['Ontbrekende versies'])}</p>`:''}
+  <p class="small mut">Dossierlijst: ${esc(i['Bron Dossierlijst']||'-')}</p>
+  ${i['Map laatste versie']?`<p class="small">Map laatste versie: <a href="${esc(fileUrl(i['Map laatste versie']))}" target="_blank" rel="noopener">${esc(i['Map laatste versie'])}</a> <button type="button" class="cp small" data-p="${esc(i['Map laatste versie'])}">Kopieer pad</button></p>`:''}
+  ${timeline(o)}
+  </div>
+  ${o.moments.length?`<div class="card"><h3 style="margin-top:0">Taxatiemomenten</h3><p class="note" style="margin-top:0">Versies en Dossierlijst-regels binnen 60 dagen van elkaar bij dezelfde opdrachtgever tellen als één taxatiemoment.</p><div class="tw"><table><thead><tr><th>#</th><th>Periode</th><th>Aantal versies/regels</th></tr></thead><tbody>${momRows}</tbody></table></div></div>`:''}
+  <div class="card"><h3 style="margin-top:0">Versies op de schijf</h3>${o.vers.length?`<div class="tw"><table><thead><tr><th>Versie</th><th>Datum</th><th>Status</th><th>Wijziging</th><th>Opdrachtgever</th><th>Bronbestand datum</th><th>Dossierlijst</th><th>Signalering</th></tr></thead><tbody>${vRows}</tbody></table></div>`:'<p class="mut">Geen bestanden met dit dossiernummer-versie gevonden.</p>'}</div>
+  ${o.dz.length?`<div class="card"><h3 style="margin-top:0">In Dossierlijst, geen bestand gevonden</h3><div class="tw"><table><thead><tr><th>Waarderingsdatum</th><th>Opdrachtgever</th><th>Omschrijving</th><th>Reden</th><th>Bron</th></tr></thead><tbody>${dzRows}</tbody></table></div></div>`:''}
+  ${o.iss.length?`<div class="card"><h3 style="margin-top:0">Aandachtspunten</h3><div class="tw"><table><thead><tr><th>Type</th><th>Toelichting</th><th>Bronnen</th></tr></thead><tbody>${iRows}</tbody></table></div></div>`:''}`;
+  $('back').addEventListener('click',()=>{D.classList.add('hide');$('results').classList.remove('hide');});
+  window.scrollTo(0,0);
+}
+
+/* ---------- events ---------- */
+/* ---------- cache (IndexedDB) ---------- */
+function idb(){return new Promise((res,rej)=>{if(!window.indexedDB)return rej(new Error('geen IndexedDB'));const r=indexedDB.open('dossierzoeker',1);
+  r.onupgradeneeded=()=>r.result.createObjectStore('c');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+async function cacheGet(){try{const db=await idb();return await new Promise(res=>{const t=db.transaction('c').objectStore('c').get('laatste');t.onsuccess=()=>res(t.result||null);t.onerror=()=>res(null);});}catch(e){return null;}}
+async function cachePut(v){try{const db=await idb();await new Promise(res=>{const t=db.transaction('c','readwrite');t.objectStore('c').put(v,'laatste');t.oncomplete=res;t.onerror=res;t.onabort=res;});}catch(e){}}
+function slim(d){const o={};for(const sh of CONFIG.sheets){const keep=USED[sh];o[sh]=(d[sh]||[]).map(r=>{const x={};for(const k of keep)if(r[k]!==undefined&&r[k]!=='')x[k]=r[k];return x;});}return o;}
+
+/* ---------- laden ---------- */
+const prog=()=>{const msg=$('loadMsg'),pg=$('prog');pg.classList.remove('hide');return (p,t)=>{pg.firstElementChild.style.width=p+'%';msg.textContent=t+'...';};};
+function fail(e,where){const el=$(where||'loadMsg');el.innerHTML='<span class="err">'+esc(e.message||e)+'</span>';$('prog').classList.add('hide');}
+function show(d,bron,extra){
+  S.dos.clear();S.list.length=0;build(d);
+  $('dsInfo').textContent=`Bron: ${bron}${extra?' - '+extra:''} - ${S.list.length.toLocaleString('nl-NL')} dossiers, ${(d['Versies']||[]).length.toLocaleString('nl-NL')} versies. Dossiernummer zoeken: typ alleen het nummer (bijv. 8320 of 08320-03).`;
+  $('loadCard').classList.add('hide');$('searchCard').classList.remove('hide');$('results').innerHTML='';$('summary').innerHTML='';$('detail').classList.add('hide');$('q').value='';$('q').focus();
+}
+async function parse(buf,onp){
+  if(typeof DecompressionStream==='undefined')throw new Error('Deze browser ondersteunt het inlezen niet. Gebruik een recente Edge of Chrome.');
+  const u=new Uint8Array(buf,0,Math.min(4,buf.byteLength));
+  if(!(u[0]===0x50&&u[1]===0x4b))throw new Error('Dit is geen Excel-bestand. Bij een SharePoint-link krijg je dan meestal een inlogpagina of de Excel-webviewer terug: gebruik het directe pad naar het bestand (zie OVERDRACHT.md).');
+  const d=await readBook(buf,CONFIG.sheets,onp);
+  if(!d['Versies'])throw new Error('Tabblad "Versies" niet gevonden. Kies de Excel "Inventarisatie dossierversies met bronnen".');
+  return slim(d);
+}
+async function load(file){
+  const onp=prog();
+  try{onp(3,'Bestand openen');const d=await parse(await file.arrayBuffer(),onp);onp(97,'Index opbouwen');
+    await cachePut({v:CONFIG.cacheVersie,bron:'bestand: '+file.name,url:'',etag:'',lastmod:file.lastModified?new Date(file.lastModified).toISOString():'',geladen:new Date().toISOString(),data:d});
+    show(d,file.name,file.lastModified?'bestand gewijzigd '+new Date(file.lastModified).toLocaleString('nl-NL'):'');
+  }catch(e){fail(e);}
+}
+function directUrl(u){
+  u=u.trim();if(!u)return '';
+  if(/\/:x:\//.test(u)||/\/:u:\//.test(u)){const x=new URL(u);x.searchParams.set('download','1');return x.toString();}
+  if(/Doc\.aspx|WopiFrame|_layouts\/15\/Doc/i.test(u))throw new Error('Dit is een link naar de Excel-webviewer. Gebruik het directe pad naar het bestand (eindigt op .xlsx) of een deellink (/:x:/).');
+  return u;
+}
+async function loadUrl(raw,force){
+  const msg=$('spMsg');msg.textContent='';
+  let url;try{url=directUrl(raw);}catch(e){return fail(e,'spMsg');}
+  if(!url)return fail(new Error('Vul de SharePoint-link van de Excel in.'),'spMsg');
+  const onp=prog();
+  try{
+    const c=await cacheGet();
+    let etag='',lastmod='';
+    try{onp(2,'Controleren of de Excel is gewijzigd');
+      const h=await fetch(url,{method:'HEAD',credentials:'include',cache:'no-store'});
+      if(h.ok){etag=h.headers.get('ETag')||'';lastmod=h.headers.get('Last-Modified')||'';}
+    }catch(e){}
+    if(!force&&c&&c.v===CONFIG.cacheVersie&&c.url===url&&((etag&&c.etag===etag)||(!etag&&lastmod&&c.lastmod===lastmod))){
+      onp(97,'Ongewijzigd - opgeslagen gegevens gebruiken');show(c.data,url,'ongewijzigd sinds '+(lastmod?new Date(lastmod).toLocaleString('nl-NL'):'vorige keer')+' (uit cache)');return;}
+    onp(5,'Excel downloaden van SharePoint');
+    const r=await fetch(url,{credentials:'include',cache:'no-store'});
+    if(!r.ok)throw new Error(`SharePoint gaf ${r.status} ${r.statusText}. Controleer de link en of je bent ingelogd.`);
+    etag=r.headers.get('ETag')||etag;lastmod=r.headers.get('Last-Modified')||lastmod;
+    const d=await parse(await r.arrayBuffer(),onp);onp(97,'Index opbouwen');
+    await cachePut({v:CONFIG.cacheVersie,bron:url,url,etag,lastmod,geladen:new Date().toISOString(),data:d});
+    show(d,url,lastmod?'Excel gewijzigd '+new Date(lastmod).toLocaleString('nl-NL'):'');
+  }catch(e){
+    const m=String(e.message||e);
+    fail(/Failed to fetch|NetworkError|Load failed/i.test(m)?new Error('De Excel kon niet worden opgehaald. Dit werkt alleen als deze pagina zelf op dezelfde SharePoint staat (niet als lokaal bestand) en je bent ingelogd. Gebruik anders "Kies bestand" hieronder.'):e,'spMsg');
+  }
+}
+async function initCache(){const c=await cacheGet();if(c&&c.v===CONFIG.cacheVersie&&c.data){$('useCache').classList.remove('hide');
+  $('cacheInfo').textContent=`${c.bron} - ingelezen ${new Date(c.geladen).toLocaleString('nl-NL')}`;S.cache=c;}}
+$('useCache').addEventListener('click',()=>{const c=S.cache;if(c)show(c.data,c.bron,'opgeslagen gegevens van '+new Date(c.geladen).toLocaleString('nl-NL'));});
+$('spForm').addEventListener('submit',e=>{e.preventDefault();loadUrl($('spUrl').value,false);});
+$('reload').addEventListener('click',()=>{const u=$('spUrl').value.trim();$('loadCard').classList.remove('hide');$('searchCard').classList.add('hide');$('results').innerHTML='';$('detail').classList.add('hide');if(u)loadUrl(u,true);});
+$('other').addEventListener('click',()=>{$('loadCard').classList.remove('hide');$('searchCard').classList.add('hide');$('results').innerHTML='';$('detail').classList.add('hide');$('prog').classList.add('hide');$('loadMsg').textContent='';});
+$('file').addEventListener('change',e=>{if(e.target.files[0])load(e.target.files[0]);});
+const dr=$('drop');
+dr.addEventListener('dragover',e=>{e.preventDefault();dr.classList.add('over');});
+dr.addEventListener('dragleave',()=>dr.classList.remove('over'));
+dr.addEventListener('drop',e=>{e.preventDefault();dr.classList.remove('over');const f=e.dataTransfer.files[0];if(f)load(f);});
+let tmr;
+$('q').addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(renderResults,180);});
+$('sf').addEventListener('submit',e=>{e.preventDefault();renderResults();});
+$('sort').addEventListener('change',renderResults);
+$('results').addEventListener('click',e=>{const c=e.target.closest('.res');if(c)renderDetail(c.dataset.d);});
+$('results').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('res')){e.preventDefault();renderDetail(e.target.dataset.d);}});
+document.addEventListener('click',e=>{const b=e.target.closest('.cp');if(b){e.preventDefault();copy(b.dataset.p,b);}});
+window.__dz={readBook,build,search,S};
+(async()=>{const qp=new URLSearchParams(location.search).get('bron');const u=qp||CONFIG.excelUrl;
+  if(u)$('spUrl').value=u;await initCache();
+  if(u&&location.protocol.startsWith('http'))loadUrl(u,false);
+  else if(u&&location.protocol==='file:')$('spMsg').textContent='Deze pagina is lokaal geopend; ophalen van SharePoint werkt alleen als de pagina op dezelfde SharePoint staat. Gebruik "Kies bestand" of de opgeslagen gegevens.';})();
+})();
+</script>
+</body>
+</html>

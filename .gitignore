@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+
+# tijdelijk, door de tests gemaakt
+techniek/_test/
+
+# eigen notities
+aanpassingen dossiers.txt
+
+# nooit echte gegevens (scans, logboek, Excel van T:)
+scan/
+data/
+bijwerken-log.csv

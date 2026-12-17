@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="nl" xmlns:mso="urn:schemas-microsoft-com:office:office" xmlns:msdt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- HET BESTAND: de knop "Inventarisatie openen" kopieert dit pad en opent het kiesvenster; je drukt dan Ctrl+V en Enter.
+     Vast pad op de T-schijf (besloten 15-12-2026). Een & schrijf je hier als &amp;.
+     Met ?bron=<pad> achter de link kan het per link anders. Zie BIJWERKEN.md. -->
+<meta name="dossierzoeker-bestand" content="T:\Secretariaat\Team Assistants\Werkplanning &amp; dossierlijst\.nieuw\dossiers.xlsx">
+<title>Dossierzoeker</title>
+<style>
+/* ==== HUISSTIJL v1 \0000b7 begin ==== (niet per site aanpassen: dit blok is in alle sites gelijk) */
+:root{
+  /* Kop: zelfde kleur als de balk die SharePoint tekent als je in de pagina klikt */
+  --balk:#1c1c1c; --balk-tekst:#FFFFFF; --balk-zacht:rgba(255,255,255,.64); --balk-hover:rgba(255,255,255,.08); --balk-lijn:rgba(255,255,255,.12);
+  /* Savills */
+  --navy:#25273A; --geel:#FFDF00; --geel-donker:#E6C800; --rood-logo:#C80C0F;
+  --papier:#EEE8E3; --wit:#FFFFFF; --vlak:#F7F4F1;
+  --inkt:#25273A; --zacht:#666874; --flauw:#92939C;
+  --lijn:rgba(37,39,58,.11); --lijn-sterk:rgba(37,39,58,.22);
+  --accent:#25273A; --accent-zacht:rgba(37,39,58,.07);
+  --goed:#2A7F45; --goed-t:#E7F3EA; --let:#B85300; --let-t:#FFF1E4; --fout:#CE181E; --fout-t:#FCE9EA; --info:#238291; --info-t:#E4F1F3;
+  --xl:#107C41;
+  /* Maten */
+  --r-klein:8px; --r:12px; --r-groot:16px; --r-pil:980px;
+  --schaduw:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05);
+  --schaduw-op:0 2px 6px rgba(0,0,0,.08),0 16px 40px rgba(0,0,0,.14);
+  --kophoogte:56px; --breedte:1280px; --rand:24px; --tussen:16px;
+  --soepel:180ms cubic-bezier(.22,.61,.36,1);
+  --letter:"Segoe UI Variable","Segoe UI",-apple-system,BlinkMacSystemFont,system-ui,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--papier);color:var(--inkt);font-family:var(--letter);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0;line-height:1.25;letter-spacing:-.01em}
+p{margin:0 0 8px}
+a{color:var(--navy);text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--navy);outline-offset:2px;border-radius:6px}
+.verborgen{display:none!important}
+.num{font-variant-numeric:tabular-nums}
+.zacht{color:var(--zacht)}
+
+/* ---------- kop (donker) ---------- */
+.kop{position:sticky;top:0;z-index:20;background:var(--balk);color:var(--balk-tekst)}
+.kopbinnen{max-width:var(--breedte);margin:0 auto;padding:0 var(--rand);min-height:var(--kophoogte);display:flex;align-items:center;gap:20px}
+.merk{display:flex;align-items:center;gap:12px;min-width:0;color:inherit;text-decoration:none;flex:0 1 auto}
+.merk .logo{width:30px;height:30px;flex:0 0 30px;border-radius:3px;overflow:hidden;display:block}
+.merk .logo svg{display:block;width:100%;height:100%}
+.merk .naam{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.merk .onder{font-size:12.5px;color:var(--balk-zacht);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.merk .teksten{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.tabs{display:flex;gap:2px;align-self:stretch;margin-left:8px}
+.tabs button{background:none;border:0;cursor:pointer;color:var(--balk-zacht);padding:0 12px;font-size:13.5px;font-weight:500;position:relative;white-space:nowrap;transition:color var(--soepel),background var(--soepel)}
+.tabs button:hover{color:var(--balk-tekst);background:var(--balk-hover)}
+.tabs button[aria-selected="true"]{color:var(--balk-tekst)}
+.tabs button[aria-selected="true"]::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--geel)}
+.kop .rechts{margin-left:auto;display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.kop :focus-visible{outline-color:var(--geel)}
+.ikoonknop{width:36px;height:36px;display:inline-grid;place-items:center;border:0;border-radius:var(--r-klein);background:none;color:var(--balk-zacht);cursor:pointer;transition:color var(--soepel),background var(--soepel)}
+.ikoonknop:hover{color:var(--balk-tekst);background:var(--balk-hover)}
+.ikoonknop svg{width:18px;height:18px}
+
+/* ---------- pagina ---------- */
+.inhoud{max-width:var(--breedte);margin:0 auto;padding:28px var(--rand) 40px}
+.paginakop{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.paginakop h1{font-size:26px;font-weight:650}
+.paginakop .intro{color:var(--zacht);margin-top:6px;max-width:68ch}
+.raster{display:grid;gap:var(--tussen)}
+.raster.twee{grid-template-columns:repeat(2,minmax(0,1fr))}
+.raster.drie{grid-template-columns:repeat(3,minmax(0,1fr))}
+.raster.vier{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stapel>*+*{margin-top:var(--tussen)}
+
+/* ---------- paneel ---------- */
+.paneel{background:var(--wit);border-radius:var(--r-groot);box-shadow:var(--schaduw);padding:20px}
+.paneelkop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.paneelkop h2{font-size:16px;font-weight:650}
+.paneelkop .sub{font-size:13px;color:var(--zacht);margin-top:2px}
+
+/* ---------- tegels ---------- */
+.tegel{background:var(--wit);border-radius:var(--r-groot);box-shadow:var(--schaduw);padding:16px 18px;position:relative;overflow:hidden}
+.tegel .label{font-size:12.5px;color:var(--zacht);font-weight:500}
+.tegel .waarde{font-size:26px;font-weight:650;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}
+.tegel .sub{font-size:12.5px;color:var(--zacht);margin-top:2px}
+.tegel.hoofd::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--geel)}
+.tegel.klik{cursor:pointer;transition:box-shadow var(--soepel),transform var(--soepel)}
+.tegel.klik:hover{box-shadow:var(--schaduw-op);transform:translateY(-1px)}
+
+/* ---------- knoppen ---------- */
+.k{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;text-decoration:none;border-radius:var(--r-klein);padding:8px 15px;font-size:13.5px;font-weight:550;cursor:pointer;white-space:nowrap;background:var(--accent-zacht);color:var(--accent);transition:background var(--soepel),filter var(--soepel),transform var(--soepel)}
+.k:hover{filter:brightness(.96)}
+.k:active{transform:translateY(1px)}
+.k.vol{background:var(--navy);color:#fff}
+.k.vol:hover{filter:brightness(1.15)}
+.k.cta{background:var(--geel);color:#000;font-weight:650}
+.k.stil{background:transparent;color:var(--zacht)}
+.k.stil:hover{background:var(--accent-zacht)}
+.k.gevaar{background:var(--fout-t);color:var(--fout)}
+.k:disabled{opacity:.4;cursor:not-allowed;filter:none;transform:none}
+.k svg{width:16px;height:16px}
+.knoppen{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* ---------- labels en status ---------- */
+.st{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:var(--r-pil);font-size:12px;font-weight:600;white-space:nowrap;background:var(--accent-zacht);color:var(--navy)}
+.st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.st.goed{background:var(--goed-t);color:var(--goed)}
+.st.let{background:var(--let-t);color:var(--let)}
+.st.fout{background:var(--fout-t);color:var(--fout)}
+.st.info{background:var(--info-t);color:var(--info)}
+.st.kaal::before{display:none}
+
+/* ---------- melding in de pagina ---------- */
+.aandacht{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:var(--r);background:var(--info-t);color:var(--inkt);font-size:13.5px}
+.aandacht svg{width:18px;height:18px;flex:0 0 18px;margin-top:1px;color:var(--info)}
+.aandacht.let{background:var(--let-t)} .aandacht.let svg{color:var(--let)}
+.aandacht.fout{background:var(--fout-t)} .aandacht.fout svg{color:var(--fout)}
+.aandacht.goed{background:var(--goed-t)} .aandacht.goed svg{color:var(--goed)}
+.aandacht b{display:block}
+
+/* ---------- formulier ---------- */
+.veld{display:flex;flex-direction:column;gap:5px;min-width:0}
+.veld label{font-size:12.5px;font-weight:600;color:var(--zacht)}
+.invoer,.veld input,.veld select,.veld textarea{width:100%;border:1px solid var(--lijn-sterk);border-radius:var(--r-klein);background:var(--wit);padding:8px 11px;font-size:14px;transition:border-color var(--soepel),box-shadow var(--soepel)}
+.veld textarea{min-height:96px;resize:vertical}
+.invoer:focus,.veld input:focus,.veld select:focus,.veld textarea:focus{outline:0;border-color:var(--navy);box-shadow:0 0 0 3px var(--accent-zacht)}
+.zoek{position:relative}
+.zoek input{padding-left:34px}
+.zoek svg{position:absolute;left:10px;top:50%;width:16px;height:16px;transform:translateY(-50%);color:var(--flauw);pointer-events:none}
+
+/* ---------- segment (keuze uit een paar) ---------- */
+.segment{display:inline-flex;background:var(--accent-zacht);border-radius:var(--r-klein);padding:3px;gap:2px;max-width:100%;overflow-x:auto}
+.segment button{border:0;background:none;border-radius:6px;padding:6px 12px;font-size:13px;font-weight:550;color:var(--zacht);cursor:pointer;white-space:nowrap}
+.segment button[aria-pressed="true"]{background:var(--wit);color:var(--inkt);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+
+/* ---------- tabel ---------- */
+.tabelvak{overflow-x:auto;border-radius:var(--r);border:1px solid var(--lijn)}
+.tabel{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--wit)}
+.tabel th{position:sticky;top:0;background:var(--vlak);text-align:left;font-size:12px;font-weight:650;color:var(--zacht);padding:9px 12px;border-bottom:1px solid var(--lijn);white-space:nowrap}
+.tabel td{padding:9px 12px;border-bottom:1px solid var(--lijn);vertical-align:top}
+.tabel tr:last-child td{border-bottom:0}
+.tabel tbody tr:hover td{background:#FBFAF8}
+.tabel .nr{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tabel th.sorteer{cursor:pointer;user-select:none}
+.tabel th.sorteer:hover{color:var(--inkt)}
+
+/* ---------- bestand kiezen of slepen ---------- */
+.sleepvak{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:28px 18px;border:2px dashed var(--lijn-sterk);border-radius:var(--r-groot);background:var(--vlak);color:var(--zacht);cursor:pointer;transition:border-color var(--soepel),background var(--soepel),color var(--soepel)}
+.sleepvak:hover,.sleepvak.aan{border-color:var(--navy);color:var(--inkt);background:var(--wit)}
+.sleepvak svg{width:28px;height:28px}
+.sleepvak b{color:var(--inkt)}
+.sleepvak input{display:none}
+
+/* ---------- tabbladen in de pagina ---------- */
+.bladtabs{display:flex;gap:4px;border-bottom:1px solid var(--lijn);margin-bottom:16px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.bladtabs::-webkit-scrollbar{display:none}
+.bladtabs button{border:0;background:none;padding:9px 12px;font-size:13.5px;font-weight:550;color:var(--zacht);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.bladtabs button[aria-selected="true"]{color:var(--inkt);border-bottom-color:var(--navy)}
+
+/* ---------- lege staat ---------- */
+.leeg{text-align:center;padding:32px 16px;color:var(--zacht)}
+.leeg svg{width:32px;height:32px;color:var(--flauw);margin-bottom:6px}
+.leeg b{display:block;color:var(--inkt);font-size:15px;margin-bottom:2px}
+
+/* ---------- venster (in plaats van alert/confirm, die SharePoint blokkeert) ---------- */
+.venster{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(28,28,28,.45);animation:invagen var(--soepel)}
+.vdoos{background:var(--wit);border-radius:var(--r-groot);box-shadow:var(--schaduw-op);width:min(560px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;overflow:hidden}
+.vkop{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--lijn)}
+.vkop h2{font-size:16px;font-weight:650}
+.vkop .ikoonknop{color:var(--zacht)} .vkop .ikoonknop:hover{color:var(--inkt);background:var(--accent-zacht)}
+.vinhoud{padding:18px 20px;overflow:auto}
+.vvoet{display:flex;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid var(--lijn);background:var(--vlak)}
+@keyframes invagen{from{opacity:0}to{opacity:1}}
+
+/* ---------- korte melding onderin ---------- */
+.melding{position:fixed;left:50%;bottom:20px;z-index:60;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--balk);color:#fff;padding:10px 16px;border-radius:var(--r);box-shadow:var(--schaduw-op);font-size:13.5px;max-width:calc(100% - 32px);transition:opacity var(--soepel),transform var(--soepel)}
+.melding.aan{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- voet ---------- */
+.voet{max-width:var(--breedte);margin:0 auto;padding:0 var(--rand) 28px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--flauw)}
+
+/* ---------- smal scherm (telefoon, 375 px) ---------- */
+@media (max-width:900px){
+  .raster.vier{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .raster.drie{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  :root{--rand:16px;--kophoogte:52px}
+  .kopbinnen{flex-wrap:wrap;gap:0 12px}
+  .tabs{order:3;flex:1 0 100%;margin:0 calc(var(--rand) * -1);padding:0 calc(var(--rand) - 12px);overflow-x:auto;border-top:1px solid var(--balk-lijn);min-height:42px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .merk .onder{display:none}
+  .inhoud{padding-top:20px}
+  .paginakop h1{font-size:22px}
+  .raster.twee,.raster.drie{grid-template-columns:minmax(0,1fr)}
+  .paneel{padding:16px}
+  .tegel .waarde{font-size:22px}
+}
+@media (max-width:380px){ .raster.vier{grid-template-columns:minmax(0,1fr)} }
+
+/* ---------- afdrukken (Ctrl+P werkt in SharePoint, de knop print() niet) ---------- */
+@media print{
+  body{background:#fff}
+  .kop{position:static;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .tabs,.kop .rechts,.melding,.venster{display:none!important}
+  .paneel,.tegel{box-shadow:none;border:1px solid var(--lijn)}
+}
+/* ==== HUISSTIJL v1 \0000b7 einde ==== */
+
+/* ---------- eigen opmaak van deze site ---------- */
+:root{
+  /* Excel-groen voor wat uit het werkboek komt (zelfde tinten als Prognose) */
+  --xl-d:#0B5A2F; --xl-l:#F3F9F5; --xl-r:#B9DCC6;
+  --mono:Consolas,"Cascadia Mono",ui-monospace,Menlo,monospace;
+}
+.merk{border:0;background:none;padding:0;cursor:pointer;text-align:left}
+.lnk{border:0;background:none;padding:0;font:inherit;font-size:13px;font-weight:550;color:var(--inkt);cursor:pointer;text-decoration:underline;text-decoration-color:var(--lijn-sterk);text-underline-offset:3px;white-space:nowrap}
+.lnk:hover{text-decoration-color:var(--inkt)}
+kbd{font:600 11px var(--mono);color:var(--inkt);background:var(--vlak);border:1px solid var(--lijn-sterk);border-bottom-width:2px;border-radius:5px;padding:1px 5px}
+
+/* startscherm: één kaart met de knop Inventarisatie openen (zelfde opzet als Prognose) */
+.start{max-width:580px;margin:min(5vh,40px) auto 0}
+.startkaart{background:var(--wit);border-radius:var(--r-groot);box-shadow:var(--schaduw);padding:34px 32px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;transition:box-shadow var(--soepel),background var(--soepel)}
+.startkaart.aan{box-shadow:0 0 0 2px var(--xl),var(--schaduw);background:var(--xl-l)}
+.startik{margin-bottom:6px;display:block}
+.startkaart h1{font-size:26px;font-weight:650}
+.startsub{margin:0;color:var(--zacht)}
+.startbestand{display:flex;flex-direction:column;align-items:center;gap:3px;margin:16px 0 4px;padding:12px 16px;border-radius:var(--r);background:var(--xl-l);border:1px solid var(--xl-r);max-width:100%}
+.startbestand .sbnaam{font-size:15px;font-weight:600;color:var(--xl-d);overflow-wrap:anywhere}
+.startbestand .sbext{font-weight:500;color:var(--xl)}
+.startbestand .sbmap{font:11.5px var(--mono);color:var(--zacht);overflow-wrap:anywhere}
+.k.cta.startknop{margin-top:12px;min-height:46px;padding:0 30px;font-size:15px;box-shadow:0 1px 2px rgba(37,39,58,.18),0 6px 18px rgba(37,39,58,.14)}
+.startstappen{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:7px;text-align:left;font-size:13px;color:var(--zacht)}
+.startstappen li{display:flex;gap:9px;align-items:center}
+.startstappen .nr{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--accent-zacht);color:var(--inkt);font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.startstappen b{color:var(--inkt)}
+.startonder{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:18px;font-size:13px;color:var(--flauw)}
+.startnoot{margin:12px 0 0;font-size:12px;color:var(--flauw);text-align:center;max-width:46ch}
+.startnoot svg{width:13px;height:13px;vertical-align:-2px;margin-right:4px}
+.voortgang{width:100%;max-width:340px;margin-top:16px}
+.voortgang .balk{height:6px;border-radius:3px;background:var(--accent-zacht);overflow:hidden}
+.voortgang .balk>div{height:100%;width:0;background:var(--navy);transition:width .2s}
+.voortgang p{margin:6px 0 0;font-size:12.5px;color:var(--zacht)}
+.startfout{margin-top:14px;text-align:left;width:100%}
+
+/* zoeken */
+.zoekpaneel{padding:16px 18px}
+.zoekrij{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.zoekrij .zoek{flex:1 1 320px;min-width:0}
+.zoekrij .zoek input{font-size:16px;padding:11px 12px 11px 38px;border-radius:var(--r)}
+.zoekrij .zoek svg{left:12px;width:18px;height:18px}
+.sorteerkeuze{display:flex;align-items:center;gap:8px;min-width:0;max-width:100%}
+.sorteerkeuze span{font-size:12.5px;color:var(--zacht);white-space:nowrap}
+.tegels{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
+.tegels:empty{display:none}
+.tegels .tegel{box-shadow:none;background:var(--vlak);padding:10px 14px;border-radius:var(--r)}
+.tegels .tegel .waarde{font-size:20px;margin-top:2px}
+.tegels .tegel .label{font-size:12px}
+.standregel{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--zacht)}
+.standregel .bron{min-width:0;overflow-wrap:anywhere}
+.standregel .bron b{color:var(--inkt);font-weight:600}
+.standregel .acties{display:flex;gap:12px;flex-wrap:wrap;margin-left:auto}
+.notitie{font-size:12.5px;color:var(--zacht);margin:12px 2px 0}
+
+.resultaten{margin-top:var(--tussen);display:flex;flex-direction:column;gap:10px}
+.resultaat{background:var(--wit);border-radius:var(--r-groot);box-shadow:var(--schaduw);padding:14px 18px;cursor:pointer;transition:box-shadow var(--soepel),transform var(--soepel)}
+.resultaat:hover{box-shadow:var(--schaduw-op);transform:translateY(-1px)}
+.rkop{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+.rkop .titel{font-size:15px;font-weight:600;min-width:0;overflow-wrap:anywhere}
+.dn{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums;margin-right:8px}
+.rkop .periode{font-size:12.5px;color:var(--zacht);white-space:nowrap}
+.labels{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.jaren{display:flex;gap:3px;flex-wrap:wrap;margin-top:10px}
+.jr{font-size:11px;font-variant-numeric:tabular-nums;padding:2px 5px;border-radius:4px;background:var(--vlak);color:var(--flauw)}
+.jr.aan{background:var(--navy);color:#fff}
+
+/* detail */
+.terug{margin-bottom:12px}
+.detailkop h2{font-size:22px;font-weight:650;overflow-wrap:anywhere}
+.detailkop .sub{font-size:13px;color:var(--zacht);margin-top:4px}
+.detailkop .tegels .tegel.hoofd .waarde{color:var(--inkt)}
+.feiten{display:flex;flex-direction:column;gap:6px;margin-top:14px;font-size:13px;color:var(--zacht)}
+.feiten b{color:var(--inkt);font-weight:600}
+.waarschuwing{color:var(--let)}
+.pad{font:11.5px var(--mono);color:var(--zacht);overflow-wrap:anywhere;margin-top:3px}
+.mini{font:inherit;font-size:11.5px;font-weight:550;padding:2px 9px;border:0;border-radius:var(--r-pil);background:var(--accent-zacht);color:var(--inkt);cursor:pointer;white-space:nowrap;margin-left:4px;vertical-align:1px}
+.mini:hover{filter:brightness(.94)}
+.tabel td .klein{font-size:12px;color:var(--zacht);margin-top:2px}
+.tabel a{overflow-wrap:anywhere}
+.tabel .breed{min-width:220px}
+.tabel .middel{min-width:140px}
+.tabel .heel{white-space:nowrap}
+.tabel .smal{width:1%;white-space:nowrap}
+
+/* uitleg */
+.uitleg h3{font-size:14px;font-weight:650;margin:16px 0 6px}
+.uitleg h3:first-child{margin-top:0}
+.uitleg p,.uitleg li{font-size:13.5px;color:var(--inkt)}
+.uitleg ul,.uitleg ol{margin:0 0 8px;padding-left:20px}
+.uitleg code{font:12px var(--mono);background:var(--vlak);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+
+@media print{
+  .zoekpaneel .acties,.sorteerkeuze,.terug,.mini,.voet,#knopBestand{display:none!important}
+  .resultaat,.paneel{break-inside:avoid}
+  .resultaat{box-shadow:none;border:1px solid var(--lijn)}
+  .tabelvak{overflow:visible}
+  .tabel{font-size:11px}
+  a{text-decoration:none;color:inherit}
+}
+@media (max-width:640px){
+  .startkaart{padding:26px 18px 20px}
+  .startkaart h1{font-size:22px}
+  .zoekpaneel{padding:14px}
+  .zoekrij .zoek{flex-basis:100%}
+  .sorteerkeuze{width:100%}
+  .sorteerkeuze>span{display:none}
+  .sorteerkeuze .segment{width:100%}
+  .sorteerkeuze .segment button{flex:1 1 auto;padding:6px 8px}
+  .tegels{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .standregel .acties{margin-left:0}
+  .resultaat{padding:12px 14px}
+  .detailkop h2{font-size:19px}
+}
+</style>
+
+<!--[if gte mso 9]><xml>
+<mso:CustomDocumentProperties>
+<mso:_ApprovalStatus msdt:dt="string">0</mso:_ApprovalStatus>
+<mso:_ApprovalAssignedTo msdt:dt="string"></mso:_ApprovalAssignedTo>
+<mso:_ApprovalRespondedBy msdt:dt="string"></mso:_ApprovalRespondedBy>
+<mso:_ApprovalSentBy msdt:dt="string"></mso:_ApprovalSentBy>
+</mso:CustomDocumentProperties>
+</xml><![endif]-->
+</head>
+<body>
+
+<header class="kop">
+  <div class="kopbinnen">
+    <button class="merk" data-actie="naarzoeken" title="Naar zoeken">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 100 100"><g fill="none"><path fill="#fede07" d="M100 0H0v100h100z"/><path d="M14.576 93.633c-5.114 0-8.582-2.62-8.582-7.485v-.187H8.8v.125c0 3.18 2.307 5.052 5.8 5.052 1.871 0 5.426-.81 5.426-3.804 0-5.801-13.347-1.685-13.347-9.98 0-4.18 3.892-6.05 7.759-6.05 4.553 0 7.646 2.62 7.646 6.86v.188H19.28v-.187c0-2.745-1.933-4.366-5.052-4.366-2.183 0-4.74.936-4.74 3.43 0 5.426 13.347 1.622 13.347 9.98 0 4.428-4.14 6.424-8.257 6.424M38.8 82.032c-.435.374-1.496.562-2.058.624l-1.995.25c-3.743.436-7.235 1.184-7.235 4.428 0 2.682 2.307 3.804 4.365 3.804 2.121 0 3.992-.748 5.302-2.058 1.06-1.123 1.622-2.62 1.622-4.241v-2.807zm.5 10.977c-.313-1.123-.313-3.368-.313-3.368-1.06 2.308-3.492 3.992-7.296 3.992-4.366 0-6.986-2.37-6.986-6.237 0-5.614 5.051-6.176 9.98-6.736l1.06-.125c1.995-.25 3.056-.5 3.056-2.683 0-2.807-1.622-4.054-5.114-4.054-2.932 0-5.302 1.247-5.302 4.429v.187h-2.807v-.187c0-4.927 3.93-6.923 8.42-6.923 4.865 0 7.66 1.933 7.66 6.486v11.477c0 .998.176 3.12.426 3.742h-2.785zm20.644-21.082h.25L52.96 93.009h-3.056l-7.486-21.082h3.255l5.79 17.864 5.729-17.864zm5.022-5.549A1.971 1.971 0 0 0 63 64.413c-1.048 0-1.965.851-1.965 1.899A1.97 1.97 0 0 0 63 68.277a1.97 1.97 0 0 0 1.965-1.965v.066zm-3.4 5.549h2.932v21.082h-2.932zm5.801-7.984h2.931V93.01h-2.93zm5.739 0h2.932V93.01h-2.932zm13.197 29.69c-5.177 0-8.645-2.62-8.645-7.485v-.187h2.807v.125c0 3.18 2.37 5.052 5.8 5.052 1.871 0 5.49-.81 5.49-3.804 0-5.801-13.41-1.685-13.41-9.98 0-4.18 3.892-6.05 7.758-6.05 4.616 0 7.71 2.62 7.71 6.86v.188h-2.807v-.187c0-2.745-1.933-4.366-5.052-4.366-2.245 0-4.803.936-4.803 3.43 0 5.426 13.41 1.622 13.41 9.98 0 4.428-4.14 6.424-8.257 6.424" fill="#c80c0f"/></g></svg></span>
+      <span class="teksten"><span class="naam">Dossierzoeker</span><span class="onder">Taxaties per adres of dossiernummer</span></span>
+    </button>
+    <div class="rechts">
+      <button class="ikoonknop verborgen" id="knopBestand" data-actie="bestand" title="Bestand: opnieuw openen of een ander kiezen" aria-label="Bestand: opnieuw openen of een ander kiezen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+      </button>
+      <button class="ikoonknop" data-actie="hulp" title="Uitleg" aria-label="Uitleg">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.4"/><path d="M12 17h.01"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="inhoud">
+  <!-- startscherm: wordt door tekenStart() gevuld -->
+  <section data-scherm="start" id="startBlad"></section>
+
+  <!-- zoeken: zoekbalk, kerncijfers, resultaten en detail -->
+  <section data-scherm="zoeken" class="verborgen">
+    <div class="paneel zoekpaneel" id="zoekPaneel">
+      <form class="zoekrij" id="zoekForm" autocomplete="off" role="search">
+        <div class="zoek">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <label for="zoekterm" class="verborgen">Zoekterm</label>
+          <input class="invoer" id="zoekterm" type="search" placeholder="Bijv. Fictieweg 12, Bank Alfa of 10104" spellcheck="false">
+        </div>
+        <div class="sorteerkeuze"><span>Sorteer</span>
+          <div class="segment" role="group" aria-label="Sorteren">
+            <button type="button" data-sorteer="laatst" aria-pressed="true">Nieuwste</button>
+            <button type="button" data-sorteer="aantal" aria-pressed="false">Vaakst getaxeerd</button>
+            <button type="button" data-sorteer="dos" aria-pressed="false">Dossiernr.</button>
+          </div>
+        </div>
+      </form>
+      <div class="tegels" id="samenvatting" aria-live="polite"></div>
+      <div class="standregel" id="standRegel"></div>
+    </div>
+    <div class="resultaten" id="resultaten"></div>
+    <div id="detail" class="verborgen"></div>
+  </section>
+</main>
+
+<footer class="voet">
+  <span id="versie"></span>
+  <span id="onthoudt"></span>
+</footer>
+
+<div class="melding" id="melding" role="status" aria-live="polite"></div>
+<input type="file" id="bestandInvoer" accept=".xlsx,.xlsm" class="verborgen">
+
+<script>
+"use strict";
+/* ==== HULPJES v1 \u00b7 begin ==== (niet per site aanpassen: dit blok is in alle sites gelijk) */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+/* Alles wat van een gebruiker of uit een bestand komt, gaat via esc() de HTML in. */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur = (n, dec = 0) => new Intl.NumberFormat('nl-NL', {style:'currency', currency:'EUR', minimumFractionDigits:dec, maximumFractionDigits:dec}).format(n || 0);
+const getal = (n, dec = 0) => new Intl.NumberFormat('nl-NL', {minimumFractionDigits:dec, maximumFractionDigits:dec}).format(n || 0);
+const datum = d => new Intl.DateTimeFormat('nl-NL', {day:'numeric', month:'short', year:'numeric'}).format(d);
+
+/* SharePoint ("Upload HTML page") toont de pagina in een afgeschermd kader: daar werkt opslag niet. */
+const AFGESCHERMD = (() => { try { localStorage.length; return false; } catch(e){ return true; } })();
+function leesOpslag(sleutel){ try { const s = localStorage.getItem(sleutel); return s ? JSON.parse(s) : null; } catch(e){ return null; } }
+function schrijfOpslag(sleutel, waarde){ try { localStorage.setItem(sleutel, JSON.stringify(waarde)); return true; } catch(e){ return false; } }
+
+/* Kopi\u00ebren: de clipboard-API is in SharePoint geblokkeerd, execCommand na een klik werkt wel. */
+function kopieerTekst(tekst){
+  const actief = document.activeElement, ta = document.createElement('textarea');
+  ta.value = tekst; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+  document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch(e){}
+  ta.remove(); if (actief && actief.focus) actief.focus({preventScroll:true});
+  return ok;
+}
+
+/* Korte melding onderin, in plaats van alert(). */
+let meldKlok;
+function meld(tekst){
+  const m = $('#melding'); if (!m) return;
+  m.textContent = tekst; m.classList.add('aan');
+  clearTimeout(meldKlok); meldKlok = setTimeout(() => m.classList.remove('aan'), 3200);
+}
+
+/* Venster in de pagina, in plaats van alert/confirm. knoppen: [{tekst, soort:'vol'|'cta'|'stil'|'gevaar', actie}] */
+function openVenster(titel, html, knoppen = [{tekst:'Sluiten', soort:'vol'}]){
+  sluitVenster();
+  const v = document.createElement('div');
+  v.className = 'venster'; v.id = 'venster';
+  v.innerHTML = `<div class="vdoos" role="dialog" aria-modal="true" aria-labelledby="vtitel">
+    <div class="vkop"><h2 id="vtitel">${esc(titel)}</h2>
+      <button class="ikoonknop" data-vsluit aria-label="Sluiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="vinhoud">${html}</div>
+    <div class="vvoet">${knoppen.map((k, i) => `<button class="k ${k.soort || ''}" data-vknop="${i}">${esc(k.tekst)}</button>`).join('')}</div></div>`;
+  v.addEventListener('click', e => {
+    if (e.target === v || e.target.closest('[data-vsluit]')) return sluitVenster();
+    const b = e.target.closest('[data-vknop]'); if (!b) return;
+    const k = knoppen[+b.dataset.vknop]; if (!k.actie || k.actie() !== false) sluitVenster();
+  });
+  document.body.appendChild(v);
+  ($('[data-vknop]', v) || v).focus();
+}
+function sluitVenster(){ const v = $('#venster'); if (v) v.remove(); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') sluitVenster(); });
+
+/* Bestand kiezen of slepen. vak = element met class "sleepvak" en een verborgen <input type="file"> erin. */
+function koppelSleepvak(vak, bijBestanden){
+  const invoer = $('input[type=file]', vak);
+  vak.addEventListener('click', e => { if (e.target !== invoer) invoer.click(); });
+  vak.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); invoer.click(); } });
+  invoer.addEventListener('change', () => { if (invoer.files.length) bijBestanden([...invoer.files]); invoer.value = ''; });
+  ['dragenter', 'dragover'].forEach(t => vak.addEventListener(t, e => { e.preventDefault(); vak.classList.add('aan'); }));
+  ['dragleave', 'drop'].forEach(t => vak.addEventListener(t, () => vak.classList.remove('aan')));
+  vak.addEventListener('drop', e => { e.preventDefault(); const f = [...(e.dataTransfer?.files || [])]; if (f.length) bijBestanden(f); });
+}
+
+/* Onderdelen in de kop: knoppen met data-blad tonen de <section data-scherm> met dezelfde naam. */
+function toonBlad(naam){
+  $$('.tabs [data-blad]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.blad === naam)));
+  $$('[data-scherm]').forEach(s => s.classList.toggle('verborgen', s.dataset.scherm !== naam));
+  scrollTo({top:0});
+}
+document.addEventListener('click', e => { const b = e.target.closest('.tabs [data-blad]'); if (b) toonBlad(b.dataset.blad); });
+
+/* Voetregel: versie, en of de pagina iets onthoudt. */
+function zetVoet(versie){
+  const v = $('#versie'), o = $('#onthoudt');
+  if (v) v.textContent = versie;
+  if (o) o.textContent = AFGESCHERMD ? 'Deze pagina onthoudt niets tussen bezoeken.' : '';
+}
+/* ==== HULPJES v1 \u00b7 einde ==== */
+
+/* ---------- eigen code van deze site ---------- */
+const VERSIE = 'versie 2.3 \u00b7 15 dec 2026';
+const VERSIES = [
+  ['2.3', '15 dec 2026', 'Toont de datum van de laatste scan van de T-schijf (uit tabblad Toelichting, gezet door bijwerken.ps1) in plaats van de opslagdatum van de Excel.'],
+  ['2.2', '15 dec 2026', 'Vast pad ingesteld: T:\\Secretariaat\\Team Assistants\\Werkplanning & dossierlijst\\.nieuw\\dossiers.xlsx.'],
+  ['2.1', '15 dec 2026', 'De Excel staat op de T-schijf: live-koppeling en ophalen via een SharePoint-adres eruit. Klik op een bestandsnaam kopieert het pad (de browser mag T: niet openen); alleen een pdf opent direct als de zoeker zelf vanaf schijf is geopend. Enter opent het dossier als er precies \u00e9\u00e9n is gevonden, Esc gaat terug, / springt naar het zoekveld. Nette afdruk met Ctrl+P. Getest met 12.760 dossiers.'],
+  ['2.0', '15 dec 2026', 'Savills-huisstijl (zelfde basis als de andere sites). Altijd \u00e9\u00e9n bestand: de knop Inventarisatie openen kopieert het vaste pad, zoals bij Prognose. Stand van de gegevens zichtbaar, met waarschuwing als de Excel ouder is dan twee weken. (Toen ook een live-koppeling met SharePoint; die is in 2.1 weer weggehaald.)'],
+  ['1.0', '14 dec 2026', 'Eerste versie: zoeken op adres, plaats, opdrachtgever of dossiernummer; laden uit bestand, SharePoint-link of opgeslagen gegevens.'],
+];
+
+/* ===== CONFIG =====
+   Het bestand zelf staat bovenin, in <meta name="dossierzoeker-bestand">. Met ?bron=<pad> achter de link kan het per link anders.
+   oudNaDagen: vanaf hoeveel dagen de scan (of de Excel) als "oud" wordt gemeld; 45 past bij maandelijks bijwerken.
+   cacheVersie: verhogen als de opgeslagen gegevens niet meer passen (bijv. andere kolommen in USED). */
+const CONFIG = {sheets:['Dossiers','Versies','Dossierlijst zonder bestand','Aandachtspunten'], cacheVersie:2, oudNaDagen:45};
+/* ================== */
+/* De kolommen die de zoeker leest (contract met de Excel, zie CLAUDE.md paragraaf 6 en 8). */
+const USED = {'Dossiers':['Dossiernummer','Omschrijving','Bron omschrijving','Opdrachtgever (laatste)','Opdrachtgevers Dossierlijst','Ontbrekende versies','Regels Dossierlijst','Bron Dossierlijst','Map laatste versie'],
+ 'Versies':['Dossiernummer','Versie','LinkTitle','Datum','Wijziging','Status','Opdrachtgever (map)','Opdrachtgever Dossierlijst','Rapportdata hoofdperiode','Signalering','Bron datum - soort','Bron datum - bestand','Bron datum - ID','Gekoppelde regel(s) Dossierlijst','Map bronbestand','Volledig pad bron datum','Omschrijving','Toelichting wijziging'],
+ 'Dossierlijst zonder bestand':['Dossiernummer','Omschrijving','Opdrachtgever','Waarderingsdatum','Reden','Bron Dossierlijst'],
+ 'Aandachtspunten':['Dossiernummer','Type','Toelichting','Bron 1 - bestand','Bron 1 - ID','Bron 2 - bestand','Bron 2 - ID','Bron Dossierlijst']};
+
+/* Het ene bestand waar de zoeker naar zoekt: ?bron= gaat voor, dan de meta-regel. */
+const BRON_PAD = (() => {
+  let q = ''; try { q = new URLSearchParams(location.search).get('bron') || ''; } catch(e){}
+  const meta = (document.querySelector('meta[name="dossierzoeker-bestand"]') || {}).content || '';
+  return (q || meta || '').trim();
+})();
+const BRON_BESTAND = BRON_PAD.split(/[\\/]/).pop();
+const BRON_MAP = BRON_PAD.slice(0, BRON_PAD.length - BRON_BESTAND.length);
+/* Bestanden op T: openen mag de browser alleen als deze pagina zelf een lokaal bestand is (file://, bijv. geopend vanaf T:).
+   Ook dan alleen pdf's: Word en Excel worden door de browser als download geopend, niet in Word. In alle andere gevallen kopieert een klik het pad. */
+const LINKS_OPENEN = location.protocol === 'file:' && !AFGESCHERMD;
+const magOpenen = pad => LINKS_OPENEN && /\.pdf$/i.test(pad || '');
+
+/* Staat: S.dos (Map dossiernummer -> dossier), S.lijst (alle dossiers), S.info (waar de gegevens vandaan komen). */
+const S = {dos:new Map(), lijst:[], info:null, sorteer:'laatst', cache:null, startFout:null};
+
+/* ---------- ZIP + XLSX lezen (eigen lezer, geen bibliotheek) ---------- */
+async function openZip(buf){
+  const dv = new DataView(buf), u8 = new Uint8Array(buf);
+  let e = buf.byteLength - 22;
+  while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('Geen geldig xlsx-bestand.');
+  const n = dv.getUint16(e + 10, true); let p = dv.getUint32(e + 16, true);
+  const bestanden = {}; const td = new TextDecoder();
+  for (let i = 0; i < n; i++){
+    if (dv.getUint32(p, true) !== 0x02014b50) throw new Error('De zip-index van het bestand is beschadigd.');
+    const methode = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true),
+      nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
+    const naam = td.decode(u8.subarray(p + 46, p + 46 + nl));
+    bestanden[naam] = {methode, csize, off}; p += 46 + nl + xl + cl;
+  }
+  return {namen:Object.keys(bestanden), async tekst(naam){
+    const f = bestanden[naam]; if (!f) return null;
+    const lnl = dv.getUint16(f.off + 26, true), lxl = dv.getUint16(f.off + 28, true);
+    const start = f.off + 30 + lnl + lxl; const data = u8.subarray(start, start + f.csize);
+    if (f.methode === 0) return td.decode(data);
+    const ds = new DecompressionStream('deflate-raw');
+    const uit = await new Response(new Blob([data]).stream().pipeThrough(ds)).arrayBuffer();
+    return td.decode(uit);
+  }};
+}
+const ENT = {amp:'&', lt:'<', gt:'>', quot:'"', apos:"'"};
+function ontsnap(s){ return s.indexOf('&') < 0 ? s : s.replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi, (m, c) => c[0] === '#' ? String.fromCodePoint(c[1] === 'x' || c[1] === 'X' ? parseInt(c.slice(2), 16) : parseInt(c.slice(1), 10)) : (ENT[c] ?? m)); }
+function attr(tag, naam){ const m = tag.match(new RegExp('(?:^|\\s)' + naam + '="([^"]*)"')); return m ? ontsnap(m[1]) : null; }
+function kolomNr(ref){ let n = 0; for (const ch of ref){ const c = ch.charCodeAt(0); if (c < 65 || c > 90) break; n = n * 26 + c - 64; } return n - 1; }
+/* Geeft {bladen:{naam:[{kop:waarde}]}, stand:ISO-datum uit docProps/core.xml (laatst opgeslagen) of ''} */
+async function leesWerkboek(buf, gewenst, voortgang){
+  const z = await openZip(buf);
+  const wb = await z.tekst('xl/workbook.xml'), rels = await z.tekst('xl/_rels/workbook.xml.rels');
+  if (!wb || !rels) throw new Error('Dit is geen Excel-werkboek.');
+  const rmap = {}; for (const m of rels.matchAll(/<(?:\w+:)?Relationship\b[^>]*>/g)) rmap[attr(m[0], 'Id')] = attr(m[0], 'Target');
+  const bladPad = {}; for (const m of wb.matchAll(/<(?:\w+:)?sheet\b[^>]*>/g)){ const t = m[0]; let tg = rmap[attr(t, 'r:id')] || ''; tg = tg.replace(/^\/?xl\//, '').replace(/^\//, ''); bladPad[attr(t, 'name')] = 'xl/' + tg; }
+  let stand = '';
+  const core = await z.tekst('docProps/core.xml');
+  if (core){ const m = core.match(/<dcterms:modified[^>]*>([^<]+)</) || core.match(/<dcterms:created[^>]*>([^<]+)</); if (m) stand = m[1].trim(); }
+  voortgang(10, 'Gedeelde teksten lezen');
+  const sst = []; const sx = await z.tekst('xl/sharedStrings.xml');
+  if (sx){ for (const m of sx.matchAll(/<si>([\s\S]*?)<\/si>/g)){ let s = ''; for (const t of m[1].matchAll(/<t(?:\s[^>]*)?>([\s\S]*?)<\/t>/g)) s += t[1]; sst.push(ontsnap(s)); } }
+  const bladen = {}; let k = 0;
+  for (const w of gewenst){
+    k++; voortgang(Math.min(95, 10 + k * 18), 'Tabblad ' + w + ' lezen');
+    const pad = bladPad[w]; if (!pad){ bladen[w] = null; continue; }
+    const x = await z.tekst(pad); if (x == null){ bladen[w] = null; continue; }
+    const rijen = [];
+    for (const rm of x.matchAll(/<row\b[^>]*?(?:\/>|>([\s\S]*?)<\/row>)/g)){
+      const r = []; let volg = 0;
+      if (rm[1]) for (const cm of rm[1].matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)){
+        const a = cm[1], ref = attr(a, 'r'), t = attr(a, 't'); const ci = ref ? kolomNr(ref) : volg; volg = ci + 1;
+        const inh = cm[2] || ''; let v = null;
+        if (t === 'inlineStr'){ let s = ''; for (const tt of inh.matchAll(/<t(?:\s[^>]*)?>([\s\S]*?)<\/t>/g)) s += tt[1]; v = ontsnap(s); }
+        else { const vm = inh.match(/<v>([\s\S]*?)<\/v>/); if (vm){ const ruw = vm[1]; if (t === 's') v = sst[+ruw]; else if (t === 'str' || t === 'e') v = ontsnap(ruw); else if (t === 'b') v = ruw === '1'; else v = +ruw; } }
+        r[ci] = v;
+      }
+      rijen.push(r);
+    }
+    bladen[w] = rijenNaarObjecten(rijen);
+  }
+  return {bladen, stand};
+}
+/* Eerste rij = kolomkoppen; elke volgende rij wordt {kop: waarde}. */
+function rijenNaarObjecten(rijen){
+  const kop = (rijen.shift() || []).map(h => h == null ? '' : String(h).trim());
+  return rijen.map(r => { const o = {}; kop.forEach((h, i) => { if (h) o[h] = r[i] == null ? '' : r[i]; }); return o; });
+}
+
+/* ---------- hulp: datums, nummers, tekst ---------- */
+/* Excel-serienummer, dd-mm-jjjj of jjjj-mm-dd -> Date (UTC) */
+function leesDatum(v){
+  if (v === '' || v == null) return null;
+  if (typeof v === 'number'){ if (v < 1000) return null; return new Date(Math.round((v - 25569) * 864e5)); }
+  const s = String(v).trim(); let m;
+  if ((m = s.match(/^(\d{1,2})-(\d{1,2})-(\d{4})/))) return new Date(Date.UTC(+m[3], +m[2] - 1, +m[1]));
+  if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+  if (/^\d+(\.\d+)?$/.test(s)) return leesDatum(+s);
+  return null;
+}
+const fdat = d => d ? String(d.getUTCDate()).padStart(2, '0') + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + d.getUTCFullYear() : '';
+const vijf = v => { const s = String(v ?? '').trim().replace(/\.0$/, ''); return /^\d+$/.test(s) ? s.padStart(5, '0') : s; };
+function normaal(s){ return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['\u2019`]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
+function bestandUrl(p){ return 'file:///' + String(p).replace(/\\/g, '/').split('/').map(encodeURIComponent).join('/').replace(/%3A/, ':'); }
+/* Bestandsnaam zonder extensie, datums en dossiernummer-versie: wat overblijft is doorzoekbaar (adres, opdrachtgever). */
+function schoonNaam(s){ return String(s || '').replace(/\.(pdf|docx?|xlsx?|xlsm)$/i, '').replace(/\b\d{1,2}[-._]\d{1,2}[-._](?:19|20)\d{2}\b/g, ' ').replace(/\b(?:19|20)\d{2}[-._]\d{1,2}[-._]\d{1,2}\b/g, ' ').replace(/\b\d{4,5}\s?[-_]\s?\d{1,2}\b/g, ' ').replace(/\b(?:d\.?d\.?|dd)\b/gi, ' '); }
+const klantSleutel = c => normaal(c).split(' ')[0] || '';
+const meervoud = (n, een, veel) => `${n.toLocaleString('nl-NL')} ${n === 1 ? een : veel}`;
+const dagenGeleden = d => Math.floor((Date.now() - d.getTime()) / 864e5);
+
+/* ---------- model ---------- */
+function bouwModel(d){
+  S.dos.clear(); S.lijst.length = 0;
+  const pak = k => { let o = S.dos.get(k); if (!o){ o = {dos:k, oms:'', omsBron:'', vers:[], dz:[], iss:[], info:null, tekst:''}; S.dos.set(k, o); } return o; };
+  for (const r of d['Dossiers'] || []){ const k = vijf(r['Dossiernummer']); if (!k) continue; const o = pak(k); o.info = r; o.oms = r['Omschrijving'] || o.oms; o.omsBron = r['Bron omschrijving'] || ''; }
+  for (const r of d['Versies'] || []){ const k = vijf(r['Dossiernummer']); if (!k) continue; const o = pak(k);
+    o.vers.push({ver:+r['Versie'] || 0, lt:r['LinkTitle'], datum:leesDatum(r['Datum']), wz:r['Wijziging'], st:r['Status'], cl:r['Opdrachtgever (map)'], cldl:r['Opdrachtgever Dossierlijst'],
+      rd:r['Rapportdata hoofdperiode'], sig:r['Signalering'], dsoort:r['Bron datum - soort'], dbestand:r['Bron datum - bestand'], did:r['Bron datum - ID'],
+      kop:r['Gekoppelde regel(s) Dossierlijst'], map:r['Map bronbestand'], pad:r['Volledig pad bron datum'], oms:r['Omschrijving'], tw:r['Toelichting wijziging']});
+    if (!o.oms) o.oms = r['Omschrijving'] || ''; }
+  for (const r of d['Dossierlijst zonder bestand'] || []){ const k = vijf(r['Dossiernummer']); if (!k) continue; const o = pak(k);
+    o.dz.push({oms:r['Omschrijving'], cl:r['Opdrachtgever'], datum:leesDatum(r['Waarderingsdatum']), reden:r['Reden'], bron:r['Bron Dossierlijst']}); if (!o.oms) o.oms = r['Omschrijving'] || ''; }
+  for (const r of d['Aandachtspunten'] || []){ const k = vijf(r['Dossiernummer']); if (!k) continue; const o = pak(k);
+    o.iss.push({type:r['Type'], tl:r['Toelichting'], b1:r['Bron 1 - bestand'], b1id:r['Bron 1 - ID'], b2:r['Bron 2 - bestand'], b2id:r['Bron 2 - ID'], dl:r['Bron Dossierlijst']}); }
+  for (const o of S.dos.values()){
+    o.vers.sort((a, b) => a.ver - b.ver);
+    /* Taxatiemomenten (CLAUDE.md 5.9): versies en Dossierlijst-regels op datum; samenvoegen binnen 60 dagen als de opdrachtgever
+       gelijk is of ontbreekt, of als het ene een versie en het andere een Dossierlijst-regel is. */
+    const ev = [];
+    for (const v of o.vers) if (v.datum) ev.push({d:v.datum, c:klantSleutel(v.cl), bron:'v'});
+    for (const z of o.dz) if (z.datum) ev.push({d:z.datum, c:klantSleutel(z.cl), bron:'dl'});
+    ev.sort((a, b) => a.d - b.d);
+    const mom = [];
+    for (const e of ev){ const vorig = mom[mom.length - 1];
+      if (vorig && (e.d - vorig.eind) / 864e5 <= 60 && (!e.c || !vorig.c.size || vorig.c.has(e.c) || e.bron !== vorig.bron)){ vorig.eind = e.d; if (e.c) vorig.c.add(e.c); vorig.n++; }
+      else mom.push({begin:e.d, eind:e.d, c:new Set(e.c ? [e.c] : []), n:1, bron:e.bron}); }
+    o.momenten = mom;
+    const ds = ev.map(e => e.d); o.eerste = ds.length ? ds[0] : null; o.laatste = ds.length ? ds[ds.length - 1] : null;
+    o.jaren = new Set(mom.map(m => m.begin.getUTCFullYear()));
+    const delen = [o.dos, o.oms, o.info ? o.info['Opdrachtgever (laatste)'] : '', o.info ? o.info['Opdrachtgevers Dossierlijst'] : ''];
+    for (const v of o.vers){ delen.push(schoonNaam(v.dbestand), v.cl, v.cldl); if (v.oms && v.oms !== o.oms) delen.push(v.oms); }
+    for (const z of o.dz) delen.push(z.oms, z.cl);
+    o.tekst = ' ' + normaal(delen.join(' ')) + ' '; o.adrestekst = ' ' + normaal(o.oms + ' ' + o.dz.map(z => z.oms).join(' ')) + ' ';
+    S.lijst.push(o);
+  }
+}
+
+/* ---------- zoeken ---------- */
+/* Een los getal van 3 tot 5 cijfers (eventueel met -versie) is altijd een dossiernummer. Anders: alle woorden moeten voorkomen;
+   getallen (huisnummers) exact, woorden als begin van een woord. Dossiers met de zoekterm in het adres krijgen _sc = 1. */
+function zoek(q){
+  q = q.trim(); if (!q) return [];
+  const dm = q.match(/^(\d{3,5})(?:\s*[-_]\s*(\d{1,2}))?$/);
+  if (dm){ const o = S.dos.get(dm[1].padStart(5, '0')); return o ? [o] : []; }
+  const woorden = normaal(q).split(' ').filter(Boolean);
+  const uit = [];
+  for (const o of S.lijst){ let ok = true;
+    for (const t of woorden){ if (/^\d/.test(t)){ if (o.tekst.indexOf(' ' + t + ' ') < 0){ ok = false; break; } } else if (o.tekst.indexOf(' ' + t) < 0){ ok = false; break; } }
+    if (ok){ o._sc = woorden.every(t => /^\d/.test(t) ? o.adrestekst.indexOf(' ' + t + ' ') >= 0 : o.adrestekst.indexOf(' ' + t) >= 0) ? 1 : 0; uit.push(o); } }
+  return uit;
+}
+function sorteer(r){
+  const sc = (a, b) => (b._sc || 0) - (a._sc || 0);
+  if (S.sorteer === 'laatst') r.sort((a, b) => sc(a, b) || (b.laatste || 0) - (a.laatste || 0));
+  else if (S.sorteer === 'aantal') r.sort((a, b) => sc(a, b) || b.momenten.length - a.momenten.length || (b.laatste || 0) - (a.laatste || 0));
+  else r.sort((a, b) => sc(a, b) || a.dos.localeCompare(b.dos));
+  return r;
+}
+
+/* ---------- tekenen: zoeken en resultaten ---------- */
+function statusLabel(st, voor = ''){ if (!st) return ''; const c = /^Defin/.test(st) ? 'goed' : /^Concept/.test(st) ? 'let' : ''; return `<span class="st ${c}">${esc(voor + st)}</span>`; }
+function jarenBalk(o){
+  if (!o.jaren.size) return '';
+  const js = [...o.jaren].sort(); const a = js[0], b = js[js.length - 1]; let h = '';
+  for (let j = a; j <= b; j++) h += `<span class="jr${o.jaren.has(j) ? ' aan' : ''}"${o.jaren.has(j) ? ` title="Getaxeerd in ${j}"` : ''}>${String(j).slice(2)}</span>`;
+  return `<div class="jaren" aria-label="Jaren met een taxatie">${h}</div>`;
+}
+const tegel = (label, waarde, hoofd) => `<div class="tegel${hoofd ? ' hoofd' : ''}"><div class="label">${esc(label)}</div><div class="waarde num">${esc(waarde)}</div></div>`;
+
+function tekenResultaten(){
+  const q = $('#zoekterm').value;
+  $('#detail').classList.add('verborgen'); $('#resultaten').classList.remove('verborgen'); $('#zoekPaneel').classList.remove('verborgen');
+  if (!q.trim()){ $('#samenvatting').innerHTML = ''; $('#resultaten').innerHTML = ''; return; }
+  const R = sorteer(zoek(q));
+  const nv = R.reduce((s, o) => s + o.vers.length, 0), nm = R.reduce((s, o) => s + o.momenten.length, 0);
+  const alle = R.flatMap(o => [o.eerste, o.laatste]).filter(Boolean).sort((a, b) => a - b);
+  $('#samenvatting').innerHTML = tegel('Dossiers', R.length.toLocaleString('nl-NL')) + tegel('Taxatiemomenten', nm.toLocaleString('nl-NL'), true)
+    + tegel('Versies op schijf', nv.toLocaleString('nl-NL')) + tegel('Eerste', alle.length ? fdat(alle[0]) : '-') + tegel('Laatste', alle.length ? fdat(alle[alle.length - 1]) : '-');
+  if (!R.length){
+    $('#resultaten').innerHTML = `<div class="paneel"><div class="leeg"><b>Geen dossiers gevonden</b>Probeer minder woorden, alleen de straatnaam of het dossiernummer.</div></div>`;
+    return;
+  }
+  const nAdres = R.filter(o => o._sc).length, max = 200;
+  const noot = (nAdres && nAdres < R.length ? `<p class="notitie">${meervoud(nAdres, 'dossier', 'dossiers')} met de zoekterm in het adres ${nAdres === 1 ? 'staat' : 'staan'} bovenaan; ${R.length - nAdres === 1 ? 'het andere dossier heeft' : `de overige ${(R.length - nAdres).toLocaleString('nl-NL')} hebben`} een treffer in een bestandsnaam of opdrachtgever.</p>` : '')
+    + (R.length > max ? `<p class="notitie">De eerste ${max} van ${R.length.toLocaleString('nl-NL')} resultaten staan hieronder. Maak de zoekterm specifieker.</p>` : '');
+  $('#resultaten').innerHTML = noot + R.slice(0, max).map(o => {
+    const lv = o.vers[o.vers.length - 1], ni = o.iss.length;
+    return `<div class="resultaat" tabindex="0" role="button" data-dossier="${esc(o.dos)}">
+      <div class="rkop"><div class="titel"><span class="dn">${esc(o.dos)}</span>${esc(o.oms || '(geen omschrijving)')}</div>
+        <div class="periode">${o.eerste ? (+o.eerste === +o.laatste ? fdat(o.eerste) : fdat(o.eerste) + ' t/m ' + fdat(o.laatste)) : 'geen datum'}</div></div>
+      <div class="labels"><span class="st info">${meervoud(o.momenten.length, 'taxatiemoment', 'taxatiemomenten')}</span>
+        <span class="st kaal">${meervoud(o.vers.length, 'versie', 'versies')} op schijf</span>
+        ${o.dz.length ? `<span class="st kaal">${o.dz.length}x alleen in Dossierlijst</span>` : ''}
+        ${lv ? statusLabel(lv.st, 'v' + String(lv.ver).padStart(2, '0') + ' ') : ''}
+        ${lv && lv.cl ? `<span class="st kaal">${esc(lv.cl)}</span>` : ''}
+        ${ni ? `<span class="st let">${meervoud(ni, 'aandachtspunt', 'aandachtspunten')}</span>` : ''}</div>
+      ${jarenBalk(o)}</div>`;
+  }).join('');
+}
+
+/* ---------- tekenen: detail van een dossier ---------- */
+const kopieerKnop = p => `<button type="button" class="mini" data-kopieer="${esc(p)}">Kopieer pad</button>`;
+function bestandCel(naam, pad, id){
+  if (!naam && !pad) return '<span class="zacht">-</span>';
+  const link = pad ? `<a href="${esc(bestandUrl(pad))}" target="_blank" rel="noopener" data-pad="${esc(pad)}" title="${magOpenen(pad) ? 'Openen' : 'Klik om het pad te kopi\u00ebren'}">${esc(naam || pad)}</a>` : esc(naam);
+  return `${link}${id ? ` <span class="zacht">(${esc(id)})</span>` : ''}
+    ${pad ? `<div class="pad">${esc(pad)} ${kopieerKnop(pad)}</div>` : ''}`;
+}
+function tabelPaneel(titel, sub, koppen, rijen){
+  return `<div class="paneel"><div class="paneelkop"><div><h2>${esc(titel)}</h2>${sub ? `<div class="sub">${sub}</div>` : ''}</div></div>
+    <div class="tabelvak"><table class="tabel"><thead><tr>${koppen.map(k => `<th${k[1] ? ` class="${k[1]}"` : ''}>${esc(k[0])}</th>`).join('')}</tr></thead><tbody>${rijen}</tbody></table></div></div>`;
+}
+function tekenDetail(k){
+  const o = S.dos.get(k); if (!o) return;
+  const i = o.info || {};
+  $('#resultaten').classList.add('verborgen'); $('#zoekPaneel').classList.add('verborgen');
+  const D = $('#detail'); D.classList.remove('verborgen');
+  const momRijen = o.momenten.map((m, ix) => `<tr><td class="nr smal">${ix + 1}</td><td class="heel">${fdat(m.begin)}${+m.eind !== +m.begin ? ' - ' + fdat(m.eind) : ''}</td><td class="nr">${m.n}</td></tr>`).join('');
+  const vRijen = o.vers.map(v => `<tr><td class="heel"><b>${esc(v.lt)}</b></td><td class="num heel">${fdat(v.datum)}</td><td>${statusLabel(v.st)}</td>
+    <td class="middel">${esc(v.wz)}${v.tw ? `<div class="klein">${esc(v.tw)}</div>` : ''}</td>
+    <td class="middel">${esc(v.cl)}${v.cldl && v.cldl !== v.cl ? `<div class="klein">Dossierlijst: ${esc(v.cldl)}</div>` : ''}</td>
+    <td class="breed">${bestandCel(v.dbestand, v.pad, v.did)}<div class="klein">${esc(v.dsoort)}</div></td>
+    <td class="middel">${esc(v.kop) || '<span class="zacht">-</span>'}</td><td class="middel">${esc(v.sig)}</td></tr>`).join('');
+  const dzRijen = o.dz.map(z => `<tr><td class="num heel">${fdat(z.datum)}</td><td>${esc(z.cl)}</td><td class="middel">${esc(z.oms)}</td><td class="middel">${esc(z.reden)}</td><td>${esc(z.bron)}</td></tr>`).join('');
+  const aRijen = o.iss.map(x => `<tr><td><span class="st let kaal">${esc(x.type)}</span></td><td class="breed">${esc(x.tl)}</td><td class="middel">${x.b1 ? esc(x.b1) + ' (' + esc(x.b1id) + ')' : ''}${x.b2 ? '<br>' + esc(x.b2) + ' (' + esc(x.b2id) + ')' : ''}${x.dl ? '<br>' + esc(x.dl) : ''}</td></tr>`).join('');
+  const map = i['Map laatste versie'];
+  D.innerHTML = `<button type="button" class="k terug" data-actie="terug"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Terug naar resultaten</button>
+  <div class="stapel">
+  <div class="paneel detailkop">
+    <h2><span class="dn">${esc(o.dos)}</span>${esc(o.oms || '(geen omschrijving)')}</h2>
+    <div class="sub">Bron omschrijving: ${esc(o.omsBron || '-')}</div>
+    <div class="tegels">
+      ${tegel('Taxatiemomenten (afgeleid)', o.momenten.length, true)}${tegel('Versies op schijf', o.vers.length)}
+      ${tegel('Regels in Dossierlijst', i['Regels Dossierlijst'] ?? '-')}${tegel('Eerste datum', fdat(o.eerste) || '-')}${tegel('Laatste datum', fdat(o.laatste) || '-')}
+    </div>
+    <div class="feiten">
+      ${i['Ontbrekende versies'] ? `<div class="waarschuwing">Ontbrekende versienummers: <b class="waarschuwing">${esc(i['Ontbrekende versies'])}</b></div>` : ''}
+      <div>Dossierlijst: <b>${esc(i['Bron Dossierlijst'] || '-')}</b></div>
+      ${map ? `<div>Map laatste versie: <a href="${esc(bestandUrl(map))}" target="_blank" rel="noopener" data-pad="${esc(map)}" title="Klik om het pad te kopi\u00ebren">${esc(map)}</a> ${kopieerKnop(map)}</div>` : ''}
+    </div>
+    ${jarenBalk(o)}
+  </div>
+  ${o.momenten.length ? tabelPaneel('Taxatiemomenten', 'Versies en Dossierlijst-regels binnen 60 dagen van elkaar bij dezelfde opdrachtgever tellen als \u00e9\u00e9n taxatiemoment.', [['#', 'nr smal'], ['Periode'], ['Versies en regels', 'nr']], momRijen) : ''}
+  ${o.vers.length ? tabelPaneel('Versies op de schijf', '', [['Versie'], ['Datum'], ['Status'], ['Wijziging'], ['Opdrachtgever'], ['Bronbestand datum'], ['Dossierlijst'], ['Signalering']], vRijen)
+    : `<div class="paneel"><div class="paneelkop"><h2>Versies op de schijf</h2></div><p class="zacht">Geen bestanden met dit dossiernummer-versie gevonden.</p></div>`}
+  ${o.dz.length ? tabelPaneel('In Dossierlijst, geen bestand gevonden', '', [['Waarderingsdatum'], ['Opdrachtgever'], ['Omschrijving'], ['Reden'], ['Bron']], dzRijen) : ''}
+  ${o.iss.length ? tabelPaneel('Aandachtspunten', '', [['Type'], ['Toelichting'], ['Bronnen']], aRijen) : ''}
+  </div>`;
+  scrollTo({top:0});
+}
+
+/* ---------- opgeslagen gegevens (IndexedDB; werkt niet in SharePoint, dan wordt niets onthouden) ---------- */
+function idb(){ return new Promise((res, rej) => { if (!window.indexedDB) return rej(new Error('geen IndexedDB')); const r = indexedDB.open('dossierzoeker', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('c'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+async function cacheLees(){ try { const db = await idb(); return await new Promise(res => { const t = db.transaction('c').objectStore('c').get('laatste'); t.onsuccess = () => res(t.result || null); t.onerror = () => res(null); }); } catch(e){ return null; } }
+async function cacheSchrijf(v){ try { const db = await idb(); await new Promise(res => { const t = db.transaction('c', 'readwrite'); t.objectStore('c').put(v, 'laatste'); t.oncomplete = res; t.onerror = res; t.onabort = res; }); } catch(e){} }
+/* Alleen de kolommen uit USED bewaren: kleiner en sneller. */
+function slank(d){ const o = {}; for (const sh of CONFIG.sheets){ const houd = USED[sh]; o[sh] = (d[sh] || []).map(r => { const x = {}; for (const k of houd) if (r[k] !== undefined && r[k] !== '') x[k] = r[k]; return x; }); } return o; }
+
+/* ---------- laden ---------- */
+function voortgangTonen(){
+  const v = $('#voortgang'); if (v) v.classList.remove('verborgen');
+  return (p, t) => { const b = $('#voortgang .balk>div'), m = $('#voortgang p'); if (b) b.style.width = p + '%'; if (m) m.textContent = t + '\u2026'; };
+}
+async function verwerk(buf, voortgang){
+  if (typeof DecompressionStream === 'undefined') throw new Error('Deze browser kan de Excel niet lezen. Gebruik een recente Edge of Chrome.');
+  const u = new Uint8Array(buf, 0, Math.min(4, buf.byteLength));
+  if (!(u[0] === 0x50 && u[1] === 0x4b)) throw new Error(`Dit is geen Excel-bestand (.xlsx). Kies ${BRON_BESTAND || 'de inventarisatie-Excel'}.`);
+  const {bladen, stand} = await leesWerkboek(buf, ['Toelichting', ...CONFIG.sheets], voortgang);
+  if (!bladen['Versies']) throw new Error(`Het tabblad "Versies" staat niet in dit bestand. Kies ${BRON_BESTAND || 'de inventarisatie-Excel'}.`);
+  if (!bladen['Versies'].length) throw new Error('Het tabblad "Versies" is leeg. Is de Excel halverwege het bijwerken opgeslagen? Probeer het later opnieuw. De gegevens van de vorige keer blijven bewaard.');
+  return {data:slank(bladen), stand, scan:scanUit(bladen['Toelichting'])};
+}
+/* Datum van de scan uit tabblad Toelichting (regel "Datum scan", gezet door bijwerken.ps1). Oudere Excel: ''. */
+function scanUit(rijen){
+  const r = (rijen || []).find(x => String(x['Kenmerk'] || '').trim() === 'Datum scan');
+  const d = r ? leesDatum(r['Waarde']) : null;
+  return d && !isNaN(d) ? d.toISOString() : '';
+}
+/* Scan: datum en tijd zoals in de Excel (Excel kent geen tijdzone, leesDatum geeft UTC). */
+const fscan = d => fdat(d) + (d.getUTCHours() || d.getUTCMinutes() ? ' ' + String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0') : '');
+/* info: {soort:'bestand'|'cache', naam, stand (ISO, opgeslagen), scan (ISO, datum scan of ''), gewijzigd (ms), geladen (ISO)} */
+function toon(data, info){
+  bouwModel(data); S.info = info; S.startFout = null;
+  $('#knopBestand').classList.remove('verborgen');
+  tekenStand();
+  toonBlad('zoeken');
+  $('#zoekterm').value = ''; tekenResultaten(); $('#zoekterm').focus();
+}
+async function laadBestand(f){
+  if (!f) return;
+  if (!/\.(xlsx|xlsm)$/i.test(f.name)){ meld('Kies een Excel-bestand (.xlsx).'); return; }
+  S.startFout = null; toonBlad('start'); tekenStart(true);
+  const voortgang = voortgangTonen();
+  try {
+    const c = S.cache || await cacheLees();
+    let data, stand, scan;
+    if (c && c.v === CONFIG.cacheVersie && c.naam === f.name && c.grootte === f.size && c.gewijzigd === f.lastModified){
+      voortgang(97, 'Ongewijzigd sinds de vorige keer, opgeslagen gegevens gebruiken'); data = c.data; stand = c.stand; scan = c.scan || '';
+    } else {
+      voortgang(3, 'Bestand openen');
+      ({data, stand, scan} = await verwerk(await f.arrayBuffer(), voortgang));
+      voortgang(97, 'Index opbouwen');
+      const opslag = {v:CONFIG.cacheVersie, soort:'bestand', naam:f.name, grootte:f.size, gewijzigd:f.lastModified, stand, scan, geladen:new Date().toISOString(), data};
+      await cacheSchrijf(opslag); S.cache = opslag;
+    }
+    toon(data, {soort:'bestand', naam:f.name, stand, scan, gewijzigd:f.lastModified, geladen:new Date().toISOString()});
+    if (BRON_BESTAND && f.name.toLowerCase() !== BRON_BESTAND.toLowerCase()) meld(`Let op: je opende ${f.name}, niet ${BRON_BESTAND}.`);
+  } catch(e){ S.startFout = e.message || String(e); tekenStart(); }
+}
+/* ---------- het ene bestand openen, zoals bij Prognose ---------- */
+function openBron(){
+  const ok = BRON_PAD && kopieerTekst(BRON_PAD);
+  $('#bestandInvoer').click();
+  meld(ok ? 'Pad gekopieerd. Druk in het venster op Ctrl+V en dan Enter.' : `Kies het bestand ${BRON_BESTAND || 'met de inventarisatie'}.`);
+}
+function kiesAnder(){ $('#bestandInvoer').click(); }
+
+/* ---------- tekenen: startscherm ---------- */
+function excelIkoon(m = 52){
+  return `<svg class="startik" width="${m}" height="${m}" viewBox="0 0 32 32" aria-hidden="true">`
+    + '<path d="M8.6 2.6h11.1l6.7 6.8V27a2.4 2.4 0 0 1-2.4 2.4H8.6A2.4 2.4 0 0 1 6.2 27V5a2.4 2.4 0 0 1 2.4-2.4Z" fill="#fff" stroke="#9CC8AE" stroke-width="1.1"/>'
+    + '<path d="M19.6 2.8v4.7a2 2 0 0 0 2 2h4.7" fill="#EAF4EE" stroke="#9CC8AE" stroke-width="1.1"/>'
+    + '<rect x="9.4" y="13" width="13.2" height="11.2" rx="1.3" fill="#107C41"/>'
+    + '<path d="M9.4 16.7h13.2M9.4 20.4h13.2M13.8 13v11.2M18.2 13v11.2" stroke="#fff" stroke-width=".95" opacity=".92"/></svg>';
+}
+const IK_SLOT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+const IK_LET = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20Z"/><path d="M12 10v4M12 17h.01"/></svg>';
+
+function tekenStart(bezig){
+  const naam = BRON_BESTAND.replace(/\.(xlsx|xlsm)$/i, ''), ext = (BRON_BESTAND.match(/\.(xlsx|xlsm)$/i) || [''])[0];
+  const c = S.cache;
+  const cacheRegel = c && c.data && !S.info ? `<button class="lnk" data-actie="cache">Opgeslagen gegevens gebruiken</button><span>\u00b7</span>` : '';
+  const terugRegel = S.info ? `<button class="lnk" data-actie="naarzoeken">Terug naar zoeken</button><span>\u00b7</span>` : '';
+  const fout = S.startFout ? `<div class="aandacht fout startfout">${IK_LET}<div><b>Inlezen lukte niet</b>${esc(S.startFout)}</div></div>` : '';
+  $('#startBlad').innerHTML = `<div class="start">
+    <div class="startkaart" id="startKaart">
+      ${excelIkoon(52)}
+      <h1>Dossierzoeker</h1>
+      <p class="startsub">Open de inventarisatie om te zoeken op adres, plaats, opdrachtgever of dossiernummer.</p>
+      ${BRON_PAD ? `<div class="startbestand" title="${esc(BRON_PAD)}"><span class="sbnaam">${esc(naam)}<span class="sbext">${esc(ext)}</span></span>${BRON_MAP ? `<span class="sbmap">${esc(BRON_MAP).replace(/\\/g, '\\<wbr>')}</span>` : ''}</div>` : ''}
+      <button class="k cta startknop" data-actie="openen"${bezig ? ' disabled' : ''}>${BRON_PAD ? 'Inventarisatie openen' : 'Inventarisatie kiezen'}</button>
+      ${BRON_PAD ? `<ol class="startstappen"><li><span class="nr">1</span><span>Klik op <b>Inventarisatie openen</b>. Het pad wordt gekopieerd.</span></li>
+        <li><span class="nr">2</span><span>Druk in het venster op <kbd>Ctrl</kbd>+<kbd>V</kbd> en dan <kbd>Enter</kbd>.</span></li></ol>` : ''}
+      <div class="voortgang${bezig ? '' : ' verborgen'}" id="voortgang"><div class="balk"><div></div></div><p>Bezig\u2026</p></div>
+      ${fout}
+      <div class="startonder">${terugRegel}${cacheRegel}${BRON_PAD ? `<button class="lnk" data-actie="kies">Ander bestand kiezen</button><span>\u00b7</span>` : ''}<button class="lnk" data-actie="hulp">Uitleg</button></div>
+      ${c && c.data && !S.info ? `<p class="startnoot">Opgeslagen: ${esc(c.naam || 'inventarisatie')}${c.scan ? `, scan van ${esc(fscan(new Date(c.scan)))}` : c.stand ? `, Excel van ${esc(fdat(new Date(c.stand)))}` : ''}, ingelezen ${esc(new Date(c.geladen).toLocaleDateString('nl-NL'))}.</p>` : ''}
+      <p class="startnoot">${IK_SLOT} Je kunt het bestand ook hierheen slepen. Het wordt alleen in deze browser gelezen en nergens heen gestuurd.</p>
+    </div>
+  </div>`;
+}
+
+/* ---------- stand van de gegevens (bij bijwerken: hoe oud is wat je ziet?) ---------- */
+function tekenStand(){
+  const i = S.info; if (!i) return;
+  /* Liefst de datum van de scan (Toelichting); anders wanneer de Excel is opgeslagen. */
+  const standDatum = i.scan ? new Date(i.scan) : i.stand ? new Date(i.stand) : i.gewijzigd ? new Date(i.gewijzigd) : null;
+  const geldig = standDatum && !isNaN(standDatum);
+  const oud = geldig && dagenGeleden(standDatum) > CONFIG.oudNaDagen;
+  const bron = `<b>${esc(i.naam || BRON_BESTAND || 'inventarisatie')}</b>${i.soort === 'cache' ? ` (opgeslagen in deze browser op ${esc(new Date(i.geladen).toLocaleDateString('nl-NL'))})` : ''}`;
+  const stand = geldig ? ` \u00b7 ${i.scan ? 'scan van ' + esc(fscan(standDatum)) : 'stand ' + esc(fdat(standDatum))} (${dagenGeleden(standDatum) <= 0 ? 'vandaag' : meervoud(dagenGeleden(standDatum), 'dag', 'dagen') + ' geleden'})` : '';
+  const tellingen = ` \u00b7 ${meervoud(S.lijst.length, 'dossier', 'dossiers')}, ${meervoud(S.lijst.reduce((s, o) => s + o.vers.length, 0), 'versie', 'versies')}`;
+  const acties = BRON_PAD ? `<button class="lnk" data-actie="openen">Nieuwste versie openen</button>` : `<button class="lnk" data-actie="kies">Ander bestand kiezen</button>`;
+  $('#standRegel').innerHTML = `<span class="bron">${bron}${stand}${tellingen}</span>${oud ? `<span class="st let" title="${i.scan ? 'De scan' : 'De Excel'} is ouder dan ${CONFIG.oudNaDagen} dagen. Open de nieuwste versie of werk de inventarisatie bij (zie Uitleg).">Ouder dan ${CONFIG.oudNaDagen} dagen</span>` : ''}<span class="acties">${acties}</span>`;
+}
+
+/* ---------- uitleg ---------- */
+function toonUitleg(){
+  openVenster('Uitleg', `<div class="uitleg">
+    <h3>Zoeken</h3>
+    <ul><li>Typ woorden uit het adres, de plaats of de opdrachtgever, bijvoorbeeld <i>Fictieweg 12</i> of <i>Bank Alfa</i>. Alle woorden moeten voorkomen; huisnummers moeten precies kloppen.</li>
+      <li>Een los getal van 3 tot 5 cijfers is altijd een dossiernummer, bijvoorbeeld <i>10104</i> of <i>10104-03</i>. Enter opent het dossier meteen.</li>
+      <li>Dossiers met de zoekterm in het adres staan bovenaan. Klik op een dossier voor alle versies, bronbestanden en aandachtspunten.</li>
+      <li>Toetsen: <kbd>/</kbd> naar het zoekveld, <kbd>Enter</kbd> opent het dossier als er precies \u00e9\u00e9n is, <kbd>Esc</kbd> terug naar de resultaten.</li></ul>
+    <h3>Wat de getallen betekenen</h3>
+    <ul><li><b>Taxatiemoment</b>: versies en Dossierlijst-regels binnen 60 dagen van elkaar bij dezelfde opdrachtgever tellen als \u00e9\u00e9n moment. Dit is afgeleid, niet vastgelegd.</li>
+      <li><b>Versies op schijf</b>: bestanden met dossiernummer-versie in de naam (bijv. 10104-02) op T:\\Dossiers en T:\\Archief.</li></ul>
+    <h3>Bestanden op de T-schijf</h3>
+    <p>Een klik op een bestandsnaam of map kopieert het pad. Plak het in de Verkenner: <kbd>Windows</kbd>+<kbd>E</kbd>, dan <kbd>Ctrl</kbd>+<kbd>L</kbd>, <kbd>Ctrl</kbd>+<kbd>V</kbd> en <kbd>Enter</kbd>. Het bestand opent dan in het juiste programma.${LINKS_OPENEN ? ' Een pdf opent bij een klik meteen in een nieuw tabblad, omdat deze pagina zelf vanaf de schijf is geopend.' : ''}</p>
+    <h3>Altijd \u00e9\u00e9n bestand</h3>
+    <p>De zoeker werkt met \u00e9\u00e9n Excel: <code>${esc(BRON_PAD || '(nog geen pad ingesteld)')}</code>. Klik op <b>Inventarisatie openen</b>: het pad wordt gekopieerd, en in het venster druk je Ctrl+V en Enter. Het pad staat bovenin dit HTML-bestand, in de regel <code>&lt;meta name="dossierzoeker-bestand" \u2026&gt;</code>.</p>
+    <p>${AFGESCHERMD ? 'Hier (SharePoint) wordt niets onthouden: na verversen open je het bestand opnieuw.' : 'Na het inlezen bewaart de browser de gegevens. Open je hetzelfde, ongewijzigde bestand nog eens, dan is het meteen klaar.'}</p>
+    <h3>Bijwerken</h3>
+    <p>De Excel wordt niet door deze pagina gemaakt. Komt er een nieuwe versie (zelfde naam, zelfde map), dan open je die met <b>Nieuwste versie openen</b>. Onder de zoekbalk staat de datum van de laatste scan van de T-schijf (of, bij een oudere Excel, wanneer die is opgeslagen); is die ouder dan ${CONFIG.oudNaDagen} dagen, dan zie je een oranje label. Bijwerken gaat met <code>bijwerken.ps1</code> in de projectmap; zie <code>BIJWERKEN.md</code>. In de Excel staan op de tabbladen <i>Wijzigingen deze run</i> en <i>Bestanden deze run</i> wat er sinds de vorige scan is veranderd.</p>
+    <h3>Versies van deze pagina</h3>
+    <ul>${VERSIES.map(v => `<li><b>${esc(v[0])}</b> (${esc(v[1])}): ${esc(v[2])}</li>`).join('')}</ul>
+  </div>`);
+}
+
+/* ---------- bediening ---------- */
+const terugNaarResultaten = () => { $('#detail').classList.add('verborgen'); $('#resultaten').classList.remove('verborgen'); $('#zoekPaneel').classList.remove('verborgen'); };
+const kopieerMelding = p => meld(kopieerTekst(p) ? 'Pad gekopieerd. Plak het in de Verkenner (Windows+E, Ctrl+L, Ctrl+V, Enter).' : 'Kopi\u00ebren lukte niet. Selecteer het pad en kopieer het zelf.');
+document.addEventListener('click', e => {
+  const kp = e.target.closest('[data-kopieer]');
+  if (kp){ e.preventDefault(); kopieerMelding(kp.dataset.kopieer); return; }
+  /* Bestandslink: alleen openen als de pagina zelf een lokaal bestand is; anders blokkeert de browser file:// en kopi\u00ebren we het pad. */
+  const bl = e.target.closest('a[data-pad]');
+  if (bl){ if (!magOpenen(bl.dataset.pad)){ e.preventDefault(); kopieerMelding(bl.dataset.pad); } return; }
+  const so = e.target.closest('[data-sorteer]');
+  if (so){ S.sorteer = so.dataset.sorteer; $$('[data-sorteer]').forEach(b => b.setAttribute('aria-pressed', String(b === so))); tekenResultaten(); return; }
+  const res = e.target.closest('.resultaat');
+  if (res){ tekenDetail(res.dataset.dossier); return; }
+  const a = e.target.closest('[data-actie]'); if (!a) return;
+  const actie = a.dataset.actie;
+  if (actie === 'hulp') toonUitleg();
+  else if (actie === 'openen') openBron();
+  else if (actie === 'kies') kiesAnder();
+  else if (actie === 'bestand'){ S.startFout = null; tekenStart(); toonBlad('start'); }
+  else if (actie === 'naarzoeken'){ if (S.info){ toonBlad('zoeken'); tekenResultaten(); } }
+  else if (actie === 'terug') terugNaarResultaten();
+  else if (actie === 'cache'){ const c = S.cache; if (c) toon(c.data, {soort:'cache', naam:c.naam, stand:c.stand, scan:c.scan || '', gewijzigd:c.gewijzigd, geladen:c.geladen}); }
+});
+document.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('resultaat')){ e.preventDefault(); tekenDetail(e.target.dataset.dossier); return; }
+  if ($('#venster')) return;                                    // venster open: Escape sluit dat (HULPJES)
+  const typt = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || '')) || e.target.isContentEditable;
+  if (e.key === 'Escape' && !$('#detail').classList.contains('verborgen')){ e.preventDefault(); terugNaarResultaten(); $('#zoekterm').focus(); }
+  else if (e.key === '/' && !typt && S.info){ e.preventDefault(); toonBlad('zoeken'); terugNaarResultaten(); $('#zoekterm').focus(); $('#zoekterm').select(); }
+});
+$('#bestandInvoer').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) laadBestand(f); });
+/* Slepen mag overal op de pagina; de startkaart licht op. */
+document.addEventListener('dragover', e => { e.preventDefault(); const k = $('#startKaart'); if (k) k.classList.add('aan'); });
+document.addEventListener('dragleave', e => { if (!e.relatedTarget){ const k = $('#startKaart'); if (k) k.classList.remove('aan'); } });
+document.addEventListener('drop', e => { e.preventDefault(); const k = $('#startKaart'); if (k) k.classList.remove('aan'); const f = e.dataTransfer && e.dataTransfer.files[0]; if (f) laadBestand(f); });
+let zoekKlok;
+$('#zoekterm').addEventListener('input', () => { clearTimeout(zoekKlok); zoekKlok = setTimeout(tekenResultaten, 180); });
+/* Enter: meteen zoeken; precies \u00e9\u00e9n dossier gevonden = dat dossier openen. */
+$('#zoekForm').addEventListener('submit', e => {
+  e.preventDefault(); clearTimeout(zoekKlok); tekenResultaten();
+  const r = $$('#resultaten .resultaat'); if (r.length === 1) tekenDetail(r[0].dataset.dossier);
+});
+
+/* Voor tests in de browser (geen gegevens naar buiten). */
+window.__dz = {leesWerkboek, bouwModel, zoek, laadBestand, S};
+
+/* ---------- starten ----------
+   1. Opgeslagen gegevens van de vorige keer: meteen zoeken, met de stand erbij (niet in SharePoint: daar wordt niets onthouden).
+   2. Anders het startscherm met Inventarisatie openen. */
+zetVoet(VERSIE);
+(async () => {
+  S.cache = AFGESCHERMD ? null : await cacheLees();
+  if (S.cache && S.cache.v !== CONFIG.cacheVersie) S.cache = null;
+  if (S.cache && S.cache.data){ const c = S.cache; toon(c.data, {soort:'cache', naam:c.naam, stand:c.stand, scan:c.scan || '', gewijzigd:c.gewijzigd, geladen:c.geladen}); return; }
+  tekenStart(); toonBlad('start');
+})();
+</script>
+</body>
+</html>
